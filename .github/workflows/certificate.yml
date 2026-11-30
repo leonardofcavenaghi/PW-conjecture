@@ -1,0 +1,29 @@
+name: Exact certificate
+
+# Runs the exact SymPy computations of Appendix A on GitHub's servers.
+on:
+  push:
+    paths: ['pw_exact_certificate.py', 'requirements.txt', '.github/workflows/certificate.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install SymPy and NumPy
+        run: pip install -r requirements.txt
+      - name: Run the certificate
+        run: python pw_exact_certificate.py | tee certificate-output.txt
+      - name: Check the final line
+        run: |
+          test "$(tail -n 1 certificate-output.txt)" = "All exact algebraic checks passed."
+          { echo '### Exact certificate'; echo; echo '```'; cat certificate-output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

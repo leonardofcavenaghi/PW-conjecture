@@ -1,0 +1,44 @@
+name: Lean proof
+
+# Builds the full Lean development on GitHub's servers and prints the axioms of the main theorem.
+# Started by hand (Actions > Lean proof > Run workflow): the build takes several hours on a standard runner.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space and add swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 16G /extra-swap && sudo chmod 600 /extra-swap && sudo mkswap /extra-swap && sudo swapon /extra-swap
+          df -h / && free -h
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Source hygiene (no sorry, no axioms, no native code)
+        working-directory: lean
+        run: |
+          ! grep -rnw sorry Petersen PetersenWilhelmFinal.lean
+          ! grep -rnE '^\s*axiom\s' Petersen PetersenWilhelmFinal.lean
+          ! grep -rnE 'native_decide|implemented_by|@\[extern|ofReduceBool' Petersen PetersenWilhelmFinal.lean
+      - name: Fetch mathlib
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build all modules
+        working-directory: lean
+        run: lake build
+      - name: Print axioms
+        working-directory: lean
+        run: |
+          printf 'import Petersen\n#print axioms Petersen.petersen_wilhelm\n#print axioms Petersen.petersen_wilhelm_dimension_counterexample\n' > Check.lean
+          lake env lean Check.lean | tee axioms.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" = 2
+          { echo '### Axioms of the main theorems'; echo; echo '```'; cat axioms.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
