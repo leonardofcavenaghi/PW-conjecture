@@ -1,0 +1,198 @@
+\begin{thebibliography}{10}
+
+\bibitem{amann-kennard}
+M.~Amann and L.~Kennard.
+\newblock Positive curvature and rational ellipticity.
+\newblock {\em Algebr. Geom. Topol.}, 15(4):2269--2301, 2015.
+
+\bibitem{bettiol}
+R.~G. Bettiol.
+\newblock Positive biorthogonal curvature on {$S^2\times S^2$}.
+\newblock {\em Proc. Amer. Math. Soc.}, 142(12):4341--4353, 2014.
+
+\bibitem{brendle-hung}
+S.~Brendle and P.-K. Hung.
+\newblock A metric on {$S^2\times S^2$} with positive sectional curvature.
+\newblock preprint, arXiv:2608.19068v2, 2026.
+
+\bibitem{cavenaghi-galindo-speranca}
+L.~F. Cavenaghi, G.~Galindo, and L.~D. Speran\c{c}a.
+\newblock The curvature of convex sum of metrics and applications.
+\newblock preprint, arXiv:2106.14781v2, 2026.
+
+\bibitem{cavenaghi-grama-speranca-cheeger}
+L.~F. Cavenaghi, L.~Grama, and L.~D. Speran\c{c}a.
+\newblock The concept of {C}heeger deformations on fiber bundles with compact structure group.
+\newblock {\em S\~ao Paulo J. Math. Sci.}, 17(2):441--464, 2023.
+
+\bibitem{cavenaghi-grama-speranca-fatness}
+L.~F. Cavenaghi, L.~Grama, and L.~D. Speran\c{c}a.
+\newblock Fatness and positive curvatures on {R}iemannian submersions.
+\newblock preprint, arXiv:2207.10749v5, 2026.
+
+\bibitem{cheeger}
+J.~Cheeger.
+\newblock Some examples of manifolds of nonnegative curvature.
+\newblock {\em J. Differential Geom.}, 8(4):623--628, 1973.
+
+\bibitem{chen}
+X.~Chen.
+\newblock Riemannian submersions from compact four manifolds.
+\newblock {\em Math. Z.}, 282(1-2):165--175, 2016.
+
+\bibitem{chen-deng-ni-zhang}
+Z.~Chen, S.~Deng, J.~Ni, and H.~Zhang.
+\newblock Positive sectional curvature on homotopy nine-spheres.
+\newblock preprint, arXiv:2610.03298, 2026.
+
+\bibitem{chen-deng-zhang}
+Z.~Chen, S.~Deng, and H.~Zhang.
+\newblock Positive sectional curvature on a family of exotic fifteen-sphere.
+\newblock preprint, arXiv:2610.03310, 2026.
+
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture Notes in Comput. Sci.}, pages 625--635. Springer, 2021.
+
+\bibitem{dearricott}
+O.~Dearricott.
+\newblock A 7-manifold with positive curvature.
+\newblock {\em Duke Math. J.}, 158(2):307--346, 2011.
+
+\bibitem{deng-hu-zhang}
+S.~Deng, Z.~Hu, and H.~Zhang.
+\newblock Positive sectional curvature and non-isometric circle actions on a family of eleven-spheres.
+\newblock preprint, arXiv:2609.32680, 2026.
+
+\bibitem{florit-ziller}
+L.~A. Florit and W.~Ziller.
+\newblock Topological obstructions to fatness.
+\newblock {\em Geom. Topol.}, 15(2):891--925, 2011.
+
+\bibitem{galaz-garcia-inf}
+F.~Galaz-Garc\'ia.
+\newblock Positive sectional curvature on exotic spheres in infinitely many dimensions.
+\newblock preprint, arXiv:2610.31528, 2026.
+
+\bibitem{galaz-garcia-8}
+F.~Galaz-Garc\'ia.
+\newblock Positive sectional curvature on the exotic 8-sphere and order-three homotopy 10-spheres.
+\newblock preprint, arXiv:2609.38126, 2026.
+
+\bibitem{gonzalez-radeschi}
+D.~Gonz\'alez-\'Alvaro and M.~Radeschi.
+\newblock A note on the {P}etersen--{W}ilhelm conjecture.
+\newblock {\em Proc. Amer. Math. Soc.}, 146(10):4447--4458, 2018.
+
+\bibitem{gray}
+A.~Gray.
+\newblock Pseudo-{R}iemannian almost product manifolds and submersions.
+\newblock {\em J. Math. Mech.}, 16(7):715--737, 1967.
+
+\bibitem{gromoll-grove}
+D.~Gromoll and K.~Grove.
+\newblock The low-dimensional metric foliations of {E}uclidean spheres.
+\newblock {\em J. Differential Geom.}, 28(1):143--156, 1988.
+
+\bibitem{gromoll-meyer}
+D.~Gromoll and W.~Meyer.
+\newblock An exotic sphere with nonnegative sectional curvature.
+\newblock {\em Ann. of Math. (2)}, 100(2):401--406, 1974.
+
+\bibitem{gromoll-walschap}
+D.~Gromoll and G.~Walschap.
+\newblock {\em Metric foliations and curvature}, volume 268 of {\em Progress in Mathematics}.
+\newblock Birkh\"auser Verlag, Basel, 2009.
+
+\bibitem{grove-verdiani-ziller}
+K.~Grove, L.~Verdiani, and W.~Ziller.
+\newblock An exotic {$T_1S^4$} with positive curvature.
+\newblock {\em Geom. Funct. Anal.}, 21(3):499--524, 2011.
+
+\bibitem{guo-fang-lu-s2s3}
+S.~Guo, E.~X. Fang, and J.~Lu.
+\newblock A metric with positive sectional curvature on {$S^2\times S^3$}.
+\newblock preprint, arXiv:2608.22133, 2026.
+
+\bibitem{guo-fang-lu-s3s3}
+S.~Guo, E.~X. Fang, and J.~Lu.
+\newblock A metric with positive sectional curvature on {$S^3\times S^3$}.
+\newblock preprint, arXiv:2609.11980, 2026.
+
+\bibitem{guo-fang-lu-gm}
+S.~Guo, E.~X. Fang, and J.~Lu.
+\newblock A two-stage construction of positive curvature on the {G}romoll--{M}eyer sphere.
+\newblock preprint, arXiv:2609.12882, 2026.
+
+\bibitem{he-liu-yau-9}
+Y.-H. He, Z.~Liu, and S.-T. Yau.
+\newblock Hitchin's $\alpha$-invariant and positive sectional curvature on homotopy 9-spheres.
+\newblock preprint, arXiv:2610.33474, 2026.
+
+\bibitem{he-liu-yau-7}
+Y.-H. He, Z.~Liu, and S.-T. Yau.
+\newblock Positive sectional curvature on all smooth 7-spheres.
+\newblock preprint, arXiv:2609.29426, 2026.
+
+\bibitem{muter}
+M.~M\"uter.
+\newblock {\em Kr\"ummungserh\"ohende {D}eformationen mittels {G}ruppenaktionen}.
+\newblock PhD thesis, Westf\"alische Wilhelms-Universit\"at M\"unster, 1987.
+
+\bibitem{oneill}
+B.~O'Neill.
+\newblock The fundamental equations of a submersion.
+\newblock {\em Michigan Math. J.}, 13(4):459--469, 1966.
+
+\bibitem{ouyang}
+Z.~Ouyang.
+\newblock A positively curved metric on the {G}romoll--{M}eyer sphere.
+\newblock preprint, arXiv:2609.11484, 2026.
+
+\bibitem{petersen-wilhelm-exotic}
+P.~Petersen and F.~Wilhelm.
+\newblock An exotic sphere with positive sectional curvature.
+\newblock preprint, arXiv:0805.0812, 2008.
+
+\bibitem{mathlib}
+{The mathlib Community}.
+\newblock The {L}ean mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\bibitem{weinstein}
+A.~Weinstein.
+\newblock Fat bundles and symplectic manifolds.
+\newblock {\em Adv. in Math.}, 37(3):239--250, 1980.
+
+\bibitem{wilking-hopf}
+B.~Wilking.
+\newblock Index parity of closed geodesics and rigidity of {H}opf fibrations.
+\newblock {\em Invent. Math.}, 144(2):281--295, 2001.
+
+\bibitem{wilking-almost}
+B.~Wilking.
+\newblock Manifolds with positive sectional curvature almost everywhere.
+\newblock {\em Invent. Math.}, 148(1):117--141, 2002.
+
+\bibitem{wilking-survey}
+B.~Wilking.
+\newblock Nonnegatively and positively curved manifolds.
+\newblock In {\em Surveys in Differential Geometry. {V}ol. {XI}}, pages 25--62. Int. Press, Somerville, MA, 2007.
+
+\bibitem{ziller-fatness}
+W.~Ziller.
+\newblock Fatness revisited.
+\newblock lecture notes, University of Pennsylvania, 2001.
+
+\bibitem{ziller-survey}
+W.~Ziller.
+\newblock Examples of {R}iemannian manifolds with non-negative sectional curvature.
+\newblock In {\em Surveys in Differential Geometry. {V}ol. {XI}}, pages 63--102. Int. Press, Somerville, MA, 2007.
+
+\bibitem{ziller-muter}
+W.~Ziller.
+\newblock On {M}. {M}ueter's {P}h.{D}. thesis on {C}heeger deformations.
+\newblock preprint, arXiv:0909.0161, 2009.
+
+\end{thebibliography}

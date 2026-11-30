@@ -6,5 +6,3 @@ venv/
 __pycache__/
 # macOS
 .DS_Store
-# local working folder (not part of the public repository)
-PW_counter_example/

@@ -27,7 +27,8 @@ The metric is a small perturbation, to third order, of a Cheeger deformation of 
 | [`lean/Petersen/Statement.lean`](lean/Petersen/Statement.lean) | **The formal statement** and every definition it uses (about 120 lines, mathlib only) |
 | [`pw_exact_certificate.py`](pw_exact_certificate.py) | Exact rational-function computations of Appendix A (SymPy) |
 | [`verification/`](verification) | Outputs of both checks, as obtained by the authors |
-| [`paper/`](paper) | LaTeX source and bibliography |
+| [`paper/`](paper) | LaTeX source, bibliography and `main.bbl` |
+| [`LICENSE`](LICENSE) | Apache License 2.0 |
 | [`docs/`](docs) | The [interactive companion](https://leonardofcavenaghi.github.io/PW-conjecture/) |
 
 The files `pw_exact_certificate.py`, `lean/` and `verification/` at the tag [`arxiv-v1`](https://github.com/leonardofcavenaghi/PW-conjecture/tree/arxiv-v1) are identical to the ancillary files of the arXiv version.
@@ -210,3 +211,7 @@ Each statement of the paper and its formal counterpart, from Appendix B. Links p
 ```
 
 Questions and issue reports are welcome through [GitHub issues](https://github.com/leonardofcavenaghi/PW-conjecture/issues).
+
+## License
+
+The formalization (`lean/`), the certificate script, the verification outputs and the companion site (`docs/`) are released under the [Apache License, Version 2.0](LICENSE). You may use, copy, modify and redistribute them, including to replicate or extend the proof, provided you keep the license and copyright notices. The paper in `paper/` is the authors' text, distributed through arXiv under the license chosen there.

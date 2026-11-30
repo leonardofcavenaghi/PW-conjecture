@@ -9,6 +9,7 @@ authors:
     given-names: Bogdan
   - family-names: Sperança
     given-names: Llohann D.
+license: Apache-2.0
 repository-code: "https://github.com/leonardofcavenaghi/PW-conjecture"
 url: "https://leonardofcavenaghi.github.io/PW-conjecture/"
 keywords:
