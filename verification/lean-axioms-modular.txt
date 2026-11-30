@@ -1,0 +1,13 @@
+Output of "lake env lean Check.lean" after "lake build" (369 modules, no errors),
+run on 2026-11-28 with Lean v4.30.0-rc2 and the mathlib revision pinned in
+lake-manifest.json. Check.lean imports Petersen and prints the axioms below.
+
+'Petersen.petersen_wilhelm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Petersen.petersen_wilhelm_dimension_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Petersen.actual_pure_cubic_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Petersen.Schur.upperBlock_lerp_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Petersen.GaugeComparison.reduced_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Petersen.GaugeComparison.twoAxis_longitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Petersen.petersen_wilhelm : Petersen.ProposedMainTheorem
+def Petersen.ProposedMainTheorem : Prop :=
+∃ g b, Petersen.PositiveSectionalCurvature g ∧ Petersen.ProjectionSubmersion g b

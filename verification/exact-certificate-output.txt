@@ -1,0 +1,37 @@
+run on 2026-11-29 14:39 UTC
+command: python3 pw_exact_certificate.py (SymPy 1.14.0, NumPy 2.5.5)
+
+built coordinates
+built G P
+invG
+built g
+forms Kz
+metric coefficients
+inverse coefficients
+Verified rational function for channel a
+built coordinates
+built G P
+invG
+built g
+forms Kz
+metric coefficients
+inverse coefficients
+Verified rational function for channel b
+Verified exact positive means -29183/51200 + 5329*sqrt(15)/25600 -3025967/18432 + 97969*sqrt(15)/2304
+built coordinates
+built G P
+invG
+built g
+forms Kz
+metric coefficients
+inverse coefficients
+Verified zero second coefficient and cubic coefficient 1/144, phase 0
+built coordinates
+built G P
+invG
+built g
+forms Kz
+metric coefficients
+inverse coefficients
+Verified zero second coefficient and cubic coefficient 1/144, phase 1
+All exact algebraic checks passed.

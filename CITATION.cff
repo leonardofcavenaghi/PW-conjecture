@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Positively curved submersion metrics on S^2 x S^2 through Cheeger deformations: Lean 4 formalization and exact certificate"
+type: software
+authors:
+  - family-names: Cavenaghi
+    given-names: Leonardo F.
+  - family-names: Georgiev
+    given-names: Bogdan
+  - family-names: Sperança
+    given-names: Llohann D.
+repository-code: "https://github.com/leonardofcavenaghi/PW-conjecture"
+url: "https://leonardofcavenaghi.github.io/PW-conjecture/"
+keywords:
+  - positive sectional curvature
+  - Riemannian submersion
+  - Petersen-Wilhelm conjecture
+  - Cheeger deformation
+  - Lean 4
+  - formalization
+preferred-citation:
+  type: article
+  title: "Positively curved submersion metrics on S^2 x S^2 through Cheeger deformations"
+  authors:
+    - family-names: Cavenaghi
+      given-names: Leonardo F.
+    - family-names: Georgiev
+      given-names: Bogdan
+    - family-names: Sperança
+      given-names: Llohann D.
+  year: 2026
+  status: preprint

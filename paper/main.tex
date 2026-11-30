@@ -1,0 +1,820 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+%\usepackage{apacite}
+\usepackage[all]{xy}
+\usepackage{amsmath,amssymb}
+\usepackage{enumerate}
+\usepackage{url}
+\usepackage{mathrsfs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{remark}{Remark}
+\newtheorem{example}{Example}
+
+\DeclareMathOperator{\Ricci}{Ric}
+\DeclareMathOperator{\Max}{\mathrm{max}}
+\def\rm#1{\mathrm{#1}}
+\def\cal#1{\mathcal{#1}}
+\def\bb#1{\mathbb{#1}}
+\def\lie#1{\mathfrak{#1}}
+\def\lr#1{\left\langle #1\right\rangle}
+\def\lrr#1{\langle #1 \rangle}
+\def\bbr#1{\llbracket #1\rrbracket}
+%\usepackage[margin=2cm]{geometry}
+\def\co{\colon}
+\newcommand{\halmos}{\hfill $\;\;\;\Box$\\}
+\newcommand{\hhalmos}{\hfill $\;\;\;\Box\Box$\\}
+\newcommand{\h}{\frac{1}{2}}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\Hol}{Hol}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\spann}{span}
+
+\newtheorem{claim}{Claim}
+
+% Lean declarations; \path allows line breaks at dots and accepts underscores.
+\urlstyle{tt}
+\def\UrlBreaks{\do\.\do\_}
+\newcommand{\lean}[1]{{\small\path{#1}}}
+\emergencystretch=2em
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\od}{\odot}
+\newcommand{\Lop}{\mathscr L}
+\newcommand{\g}{\mathsf{g}}
+\newcommand{\R}{\mathsf{R}}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Positively curved submersion metrics on S2 x S2 through Cheeger deformations},pdfauthor={Leonardo F. Cavenaghi, Bogdan Georgiev, Llohann D. Speran\c{c}a}}
+
+\title[Positively curved submersion metrics on $S^2\times S^2$]{Positively curved submersion metrics on $S^2\times S^2$ through Cheeger deformations}
+\author{Leonardo F. Cavenaghi}
+\address{Institute of Mathematics and Informatics, Bulgarian Academy of Sciences}
+\email{leonardofcavenaghi@gmail.com}
+\author{Bogdan Georgiev}
+\email{bogdan.m.georgiev@gmail.com}
+\author{Llohann D. Speran\c{c}a}
+\email{lsperanca@gmail.com}
+\date{}
+
+\begin{document}
+
+ \begin{abstract}
+  Inspired by Brendle and Hung's recent breakthrough, in which they obtained a metric of positive sectional curvature on $S^2\times S^2$, we construct smooth Riemannian metrics on $S^2\times S^2$ with positive sectional curvature whose projection onto the first factor is a Riemannian submersion. This provides a counterexample to a conjecture attributed to Petersen and Wilhelm. We obtain our metrics as small perturbations of a Cheeger deformation of the product of round metrics with respect to the diagonal $SO(3)$-action. The complete argument has been formalized in the Lean~4 proof assistant, on top of the \texttt{mathlib} library.
+ \end{abstract}
+
+ \maketitle
+
+
+ \section{Introduction}
+
+ Compared with other curvature conditions, examples of manifolds with positive sectional curvature have long been sparse (see \cite{ziller-survey,wilking-survey} for surveys). Beyond the homogeneous and biquotient examples, the cohomogeneity one examples of Grove, Verdiani and Ziller \cite{grove-verdiani-ziller} and Dearricott \cite{dearricott} were for a long time the only new ones, and the question of whether an exotic sphere admits positive sectional curvature, raised by the construction of Gromoll and Meyer \cite{gromoll-meyer} and addressed by Petersen and Wilhelm \cite{petersen-wilhelm-exotic}, remained a central open problem. This picture has changed dramatically in the last months, with several preprints announcing positively curved metrics on exotic spheres: on the Gromoll--Meyer sphere \cite{ouyang,guo-fang-lu-gm}, on all homotopy $7$-spheres \cite{he-liu-yau-7}, on the exotic $8$-sphere and on homotopy $10$-spheres of order three \cite{galaz-garcia-8}, on homotopy $9$-spheres \cite{chen-deng-ni-zhang,he-liu-yau-9}, on families of homotopy $11$- and $15$-spheres \cite{deng-hu-zhang,chen-deng-zhang}, and on exotic spheres in infinitely many dimensions \cite{galaz-garcia-inf}; positively curved metrics have also been announced on $S^2\times S^3$ and $S^3\times S^3$ \cite{guo-fang-lu-s2s3,guo-fang-lu-s3s3}. Riemannian submersions are among the main tools to produce and to understand such metrics: by the Gray--O'Neill formula \cite{oneill, gray}, the sectional curvature of a horizontal plane can only increase when it is pushed down to the base, and the other components of the curvature tensor are governed by the integrability tensor $A$ of the horizontal distribution and by the second fundamental form of the fibers. It is then natural to ask which restrictions positive curvature on the total space imposes on a Riemannian submersion. A striking conjecture, often attributed to F.~Wilhelm and originally considered jointly with P.~Petersen (see the discussion in \cite{gonzalez-radeschi}), asserts the following.
+
+ \begin{conjecture}[Petersen--Wilhelm]\label{conj:PW}
+  Let $F\hookrightarrow (M,g)\stackrel{\pi}{\longrightarrow}(B,\check g)$ be a Riemannian submersion with $\dim F>0$ and $\dim B>0$, where $M$ is compact and has positive sectional curvature. Then $\dim F<\dim B$.
+ \end{conjecture}
+
+ Conjecture~\ref{conj:PW} is particularly natural in the presence of totally geodesic fibers: in this case the Gray--O'Neill formula for vertizontal planes reads $\kappa_g(X, V)=|A^*_XV|^2$ for unit horizontal $X$ and unit vertical $V$, so that positive curvature forces $A^*_X\co\cal V\to X^\perp\cap\cal H$ to be injective. This is the \emph{fatness} condition of Weinstein \cite{weinstein} (see also \cite{ziller-fatness,florit-ziller}), which implies $\dim F\leq \dim B-1$. The argument breaks down for a general Riemannian submersion, since the second fundamental form of the fibers and its derivatives also enter the vertizontal curvature.
+
+ Conjecture~\ref{conj:PW} has been confirmed in several situations; to name a few:
+ \begin{itemize}
+  \item Nontrivial Riemannian submersions of round spheres with connected fibers are congruent to Hopf fibrations \cite{gromoll-grove,wilking-hopf}, all of which satisfy the conjecture;
+  \item Florit and Ziller \cite{florit-ziller} obtained topological obstructions to fatness;
+  \item Amann and Kennard \cite{amann-kennard} gave topological conditions for nontrivial fibrations of simply connected compact manifolds, satisfied for instance when $M$ has the rational homotopy type of a compact rank one symmetric space, under which the conjecture holds;
+  \item Gonz\'alez-\'Alvaro and Radeschi \cite{gonzalez-radeschi} proved it for submersions from manifolds with the homotopy type of positively curved Eschenburg and Bazaikin spaces, which, together with previous results, established the conjecture for every compact manifold then known to admit positive sectional curvature;
+  \item in dimension four, Chen \cite{chen} observed that the conjecture amounts to the non-existence of nontrivial Riemannian submersions from compact positively curved four-manifolds, and proved it when either the function $\lVert A\rVert$ is basic or the mean curvature vector field of the fibers is projectable;
+  \item Cavenaghi, Grama and Speran\c{c}a \cite{cavenaghi-grama-speranca-fatness} introduced several notions close to fatness and showed that positive sectional curvature implies fatness for submersions with \emph{weakly nonnegative curvature} (WNN), a class which includes homogeneous coset projections with the standard horizontal distribution and normal homogeneous base metric.
+ \end{itemize}
+ On the other hand, the positivity assumption cannot be relaxed to positive curvature on an open and dense set (see \cite{gonzalez-radeschi,chen} and Wilking's examples \cite{wilking-almost}).
+
+ This paper emerged from the relation, in dimension four, between the conjecture and the classical Hopf problem on $S^2\times S^2$. Let $\pi\co M^4\to B$ be a Riemannian submersion with $\dim B>0$ and connected fibers of positive dimension from a compact simply connected manifold of positive sectional curvature. Since $\chi(M)=2+b_2(M)>0$ and $\chi(M)=\chi(F)\chi(B)$, the fibers and the base are two-dimensional. By the Gray--O'Neill formula, the base is positively curved, and by the exact homotopy sequence it is simply connected; hence $B=S^2$. The same sequence shows that $\pi_1(F)$ is a quotient of $\pi_2(B)\cong\bb Z$, hence cyclic, so that $F=S^2$ or $F=\bb RP^2$. The case $F=\bb RP^2$ is excluded: it would give $\chi(M)=2$, hence $b_2(M)=0$ and $\pi_2(M)\cong H_2(M)=0$, while $\pi_2(B)\cong\bb Z$ would then inject into $\pi_1(F)\cong\bb Z_2$. Thus $M$ is an $S^2$-bundle over $S^2$, i.e., $S^2\times S^2$ or $\bb CP^2\#\overline{\bb CP^2}$. Bettiol \cite{bettiol} constructed metrics of positive biorthogonal curvature on $S^2\times S^2$, and recently the groundbreaking work of Brendle and Hung \cite{brendle-hung} established the existence of a metric of positive sectional curvature on $S^2\times S^2$ by a third-order perturbation of the Cheeger--M\"uter metric $\h g_{CM,1}$.
+
+ In this paper, we follow \cite{brendle-hung} to prove:
+
+ \begin{theorem}\label{thm:main}
+  There exist a smooth Riemannian metric $\widetilde g$ on $S^2\times S^2$ with positive sectional curvature and a smooth Riemannian metric $\check g$ on $S^2$ such that
+  \[\pr_1\co (S^2\times S^2,\widetilde g)\longrightarrow (S^2,\check g),\qquad (p_1,p_2)\longmapsto p_1,\]
+  is a Riemannian submersion. In particular, Conjecture~\ref{conj:PW} is false.
+ \end{theorem}
+
+ More precisely, let $g_t$ denote the Cheeger deformation of the product of unit round metrics with respect to the diagonal $SO(3)$-action, normalized as in \eqref{eq:g} below. The metric $\widetilde g$ is a member $\widetilde g_s$, for any sufficiently small $s$ of a fixed sign, of a smooth family with $\widetilde g_0=g_t$, where $t=1+\sqrt 2/N$ for a suitable large integer $N$. For small $|s|$, the mixed terms of $\widetilde g_s$ and its restriction to the fibers are those of a polynomial $g_t+sk_1+s^2k_2+s^3k_3$. Its part along the first factor is determined by the requirement that $\pr_1$ be a Riemannian submersion onto a prescribed base metric $\check g_s$ (Sections \ref{sec:submersion-perturbations} and \ref{sec:cubic}).
+
+ \subsection{Strategy of the proof} We follow the scheme of \cite{brendle-hung}: a metric of nonnegative curvature is perturbed to third order, and positivity near its planes of zero curvature is read off from the second and third variations of the minimal sectional curvature. The main difference is that all our perturbations keep $\pr_1$ a Riemannian submersion. This forces different perturbation tensors and adds nonlinear terms to the higher variations; moreover, at a fixed order, corrections that preserve the base metric and all lower coefficients must vanish on pairs of background-horizontal vectors, and on a distinguished flat torus they act through a degenerate second-order operator, instead of the Laplacian used in \cite{brendle-hung}. This is why the Cheeger parameter is chosen with a Diophantine property. The construction has the following steps.
+
+ \begin{enumerate}[$(1)$]
+  \item The Cheeger metric $g_t$ has nonnegative sectional curvature, and $\pr_1\co (S^2\times S^2,g_t)\to (S^2,\check g_0)$ is a Riemannian submersion for a round metric $\check g_0$. Making Cheeger's curvature formula explicit, we show that, for every $t>0$, the planes of zero curvature are exactly the tangent planes of the flat totally geodesic tori $T_b=(S^2\cap b^\perp)^2$, $b\in S^2$, and that the curvature grows quadratically away from them, uniformly also over the diagonal and the antidiagonal (Section \ref{sec:background}).
+  \item A metric for which $\pr_1$ is a Riemannian submersion is determined by its mixed terms, its restriction to the fibers and the base metric. We perturb $g_t$ by prescribing these data; then the first variation is subject to a linear condition, while the higher variations acquire genuinely nonlinear terms (Section \ref{sec:submersion-perturbations}).
+  \item On a family of transverse four-dimensional slices through the flat planes, the sectional curvature of the deformed metric has a minimum depending smoothly on all parameters. If its first derivative in the deformation parameter vanishes, its second derivative is nonnegative, and its third derivative is positive wherever the second one vanishes. The deformed metrics have positive sectional curvature (Section \ref{sec:criterion}).
+  \item Four real parameters $A,B,c,d$ enter the first-order tensor. The coefficients of $A^2$ and $B^2$ are given by two explicit functions of the angle between the two points of $S^2$, with positive angular means; the remaining quadratic terms are made to vanish to first order along the torus $\Sigma=T_{e_z}$, partly by a comparison with pullbacks by local rotations, and partly by solving correcting equations on $\Sigma$. These equations are solvable in the smooth category because the Cheeger parameter $t=1+\sqrt 2/N$ is a quadratic irrational (Section \ref{sec:quadratic}).
+  \item On $\Sigma$ the normalized cubic coefficient $V^{(3)}=m^{(3)}/(6q)$ is a homogeneous cubic polynomial in the parameters. The coefficient of $cd^2$ in its torus mean is $1/144$ at $t=1$. A final correcting tensor makes the third derivative constant and nonzero on $\Sigma$ (Section \ref{sec:cubic}).
+ \end{enumerate}
+
+ The exact computations required in steps $(4)$ and $(5)$ are identities of rational functions, recorded in Appendix \ref{app:certificate}.
+
+ \subsection{Formal verification}
+ The complete proof of Theorem \ref{thm:main} has been formalized in the Lean~4 proof assistant \cite{lean4}, using the \texttt{mathlib} library \cite{mathlib}. The formal statement is phrased with the smooth structures and Riemannian metrics of \texttt{mathlib} on $S^2\times S^2$ and on $S^2$; the sectional curvature is computed from the coordinate expression of the metric in the charts of the standard atlas, using the formula \eqref{eq:curv} below, and the submersion condition is the usual isometry condition on horizontal vectors. Precise definitions, the commands that check the proof, and a correspondence between the statements of this paper and the formal declarations are given in Appendix \ref{app:formal}; the text of the paper does not depend on it. The formalization makes no use of axioms beyond the standard foundations of Lean (propositional extensionality, the axiom of choice and quotient soundness).
+
+ The Lean sources, the script performing the computations of Appendix \ref{app:certificate}, and the outputs of both checks are included as ancillary files of this article. They are also available in the public repository
+ \begin{center}
+  \url{https://github.com/leonardofcavenaghi/PW-conjecture},
+ \end{center}
+ together with step-by-step instructions for running the checks, their hardware requirements and expected outputs, and an interactive illustration of the construction. At the tag \texttt{arxiv-v1} of this repository, the file \texttt{pw\_exact\_certificate.py} and the directories \texttt{lean/} and \texttt{verification/} coincide with the ancillary files of this version of the article.
+
+ \subsection{Notation}\label{ssec:notation}
+ We write $R_g(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$ and $\kappa_g(X,Y)=g(R_g(X,Y)Y,X)$ for the \emph{unnormalized} sectional curvature, so that $\sec_g(X\wedge Y)=\kappa_g(X,Y)/|X\wedge Y|_g^2$ and the unit round sphere has $\sec=1$. For one-forms $\xi,\eta$ we set $\xi\od\eta=\h(\xi\otimes\eta+\eta\otimes\xi)$ and $\xi^2=\xi\otimes \xi$. The symbol $\flat$ always refers to the Cheeger metric $g_t$ unless otherwise specified. Taylor coefficients are coefficients of powers: $[s^j]f$ denotes the coefficient of $s^j$. We use the cross product of $\bb R^3$ and write $e_x,e_y,e_z$ for its standard basis. Points of $S^2\times S^2\subset\bb R^3\times\bb R^3$ are denoted $p=(p_1,p_2)$ and tangent vectors $X=(X_1,X_2)$. The product of unit round metrics is denoted $\g$, and rotations of $\bb R^3$ are denoted by sans-serif letters such as $\R$, to distinguish them from curvature tensors.
+
+ \subsection*{Acknowledgments} L. F. Cavenaghi is supported by the Simons Foundation, grant SFI-MPS-T-Institutes-00007697, and the Ministry of Education and Science of the Republic of Bulgaria, grant DO1-239/10.12.2024.
+
+ \subsection*{AI usage disclosure} The authors used Gemini Neon and Carbon along with Claude Code exclusively for (i) assisting with computation, in particular with the generation of the jointly submitted Python code, (ii) Lean formalization, (iii) and proofreading of the manuscript, including improving on phrasing and bibliography checking. No proof was developed through any interaction with AI. The authors take responsibility for the mathematical claims and the final text. Appendix \ref{app:formal} describes the Lean verification of Theorem \ref{thm:main}.
+
+
+ \section{Preliminaries}\label{sec:preliminaries}
+
+ \subsection{Curvature in coordinates}
+ Let $g_{ij}$ be the components of a metric in a chart and set $\Gamma_{ij,a}=\h(\partial_ig_{ja}+\partial_jg_{ia}-\partial_ag_{ij})$. With the conventions of Section \ref{ssec:notation}, the components $R_{ij\,kl}=g(R(\partial_i,\partial_j)\partial_l,\partial_k)$ are
+ \begin{equation}\label{eq:curv}
+  R_{ij\,kl}=\h\left(g_{il,jk}+g_{jk,il}-g_{ik,jl}-g_{jl,ik}\right)+g^{ab}\left(\Gamma_{il,a}\Gamma_{jk,b}-\Gamma_{ik,a}\Gamma_{jl,b}\right),
+ \end{equation}
+ where $g_{ij,kl}=\partial_k\partial_lg_{ij}$. In particular, for constant coordinate vectors $X, Y$,
+ \begin{equation}\label{eq:curvXY}
+  \begin{split}
+   \kappa_g(X,Y)={}&\partial_X\partial_Y g(X,Y)-\h\left(\partial^2_Xg(Y,Y)+\partial_Y^2g(X,X)\right)\\
+   &+g^{ab}\left(\Gamma_{XY,a}\Gamma_{XY,b}-\Gamma_{XX,a}\Gamma_{YY,b}\right).
+  \end{split}
+ \end{equation}
+ For instance, in the chart $y\mapsto (e+y)/\sqrt{1+|y|^2}$ of the unit sphere, $y\perp e$, one has $g_{ij}=\delta_{ij}-|y|^2\delta_{ij}-y_iy_j+O(|y|^4)$. All first derivatives of $g_{ij}$ vanish at $y=0$, and $g_{01,01}=-1$, $g_{00,11}=g_{11,00}=-2$, so \eqref{eq:curv} gives $R_{01\,01}=\h(-1-1+2+2)=1$. Formula \eqref{eq:curvXY} is the definition of curvature used in the formal statement of Theorem \ref{thm:main} (Appendix \ref{app:formal}).
+
+ \subsection{Riemannian submersions from products}
+ Let $\pi\co (M,g)\to (B,\check g)$ be a submersion and $\cal V=\ker d\pi$, $\cal H=\cal V^\perp$. It is a Riemannian submersion if $d\pi|_{\cal H}$ is an isometry onto $T B$. We write $A_XY=\h[X, Y]^{\cal V}$ for horizontal fields, $A^*_X$ for its adjoint, and $S$ for the second fundamental form of the fibers, as in \cite{cavenaghi-grama-speranca-fatness}; see \cite{oneill, gray,gromoll-walschap} for the fundamental equations.
+
+ In this paper $M=B\times F$ is a product manifold and $\pi=\pr_1$, so that the vertical distribution is $\cal V=0\oplus TF$. A symmetric $2$-tensor $k$ on $M$ is determined by its \emph{part along the first factor}, its \emph{mixed terms} and its \emph{restriction to the fibers},
+ \[k((X_1,0),(Y_1,0)),\qquad k((X_1,0),(0,V)),\qquad k((0,U),(0,V)),\]
+ where $X_1,Y_1\in T_{p_1}B$ and $U,V\in T_{p_2}F$. Given a metric $g$ on $M$, let $\Phi_g\co T_{p_1}B\to T_{p_2}F$ be the linear map defined by
+ \[g((0,\Phi_gX_1),(0,V))=g((X_1,0),(0,V))\qquad\text{for all }V\in T_{p_2}F.\]
+
+ \begin{lemma}\label{lem:schur}
+  Let $g$ be a Riemannian metric on $B\times F$ and $\check g$ a Riemannian metric on $B$. The horizontal lift of $X_1\in T_{p_1}B$ is $(X_1,-\Phi_gX_1)$, and $\pr_1\co (B\times F,g)\to (B,\check g)$ is a Riemannian submersion if and only if
+  \begin{equation}\label{eq:schur}
+   g((X_1,0),(Y_1,0))=\check g(X_1,Y_1)+g((0,\Phi_gX_1),(0,\Phi_gY_1))
+  \end{equation}
+  for all $X_1,Y_1$. Conversely, given mixed terms and a positive definite restriction to the fibers, defining the part along the first factor by \eqref{eq:schur} produces a Riemannian metric.
+ \end{lemma}
+ \begin{proof}
+  A vector $(X_1,Z)$ is orthogonal to $\cal V$ if and only if $g((X_1,0),(0,V))+g((0,Z),(0,V))=0$ for all $V$, that is, $Z=-\Phi_gX_1$. Expanding by bilinearity and using the definition of $\Phi_g$ twice,
+  \begin{align*}
+   g((X_1,-\Phi_gX_1),(Y_1,-\Phi_gY_1))={}&g((X_1,0),(Y_1,0))-2g((0,\Phi_gX_1),(0,\Phi_gY_1))\\
+   &+g((0,\Phi_gX_1),(0,\Phi_gY_1))\\
+   ={}&g((X_1,0),(Y_1,0))-g((0,\Phi_gX_1),(0,\Phi_gY_1)),
+  \end{align*}
+  and $d\pr_1$ maps the lift of $X_1$ to $X_1$. This proves the equivalence. For the last assertion, the same expansion shows that, under \eqref{eq:schur}, $g((X_1, Z),(X_1,Z))=\check g(X_1, X_1)+g((0, Z+\Phi_gX_1),(0, Z+\Phi_gX_1))$, which is positive unless $X_1=0$ and $Z=0$.
+ \end{proof}
+
+ \subsection{Cheeger deformations}
+ Let $(M,\g)$ be a Riemannian manifold with an isometric action of a compact Lie group $K$, and fix a bi-invariant metric $Q$ on $\lie k$. The \emph{Cheeger deformation} $g_t$ is the metric on $M$ for which
+ \[(M\times K, \g+t^{-1}Q)\longrightarrow M,\qquad (p,k)\longmapsto k^{-1}p,\]
+ is a Riemannian submersion \cite{cheeger,muter}. Denote by $U^*$ the action field of $U\in\lie k$, and let $\cal P\co\lie k\to\lie k$ be the orbit tensor, $Q(\cal PU,W)=\g(U^*,W^*)$. We use the letter $P$ for its extension $P\co T_pM\to\lie k$ defined by $Q(PX,U)=\g(X,U^*)$, so that $P(U^*)=\cal PU$. The \emph{metric tensor} of $g_t$ is the $\g$-symmetric automorphism $C_t$ of $T_pM$ with
+ \begin{equation}\label{eq:Ct}
+  C_t^{-1}X=X+t\,(PX)^*,\qquad g_t(X,Y)=\g(C_tX,Y).
+ \end{equation}
+ The reparametrization $X\mapsto C_t^{-1}X$ is the main tool to compute the curvature of $g_t$ \cite{muter,cavenaghi-grama-speranca-cheeger}: by the Gray--O'Neill formula applied to the submersion above,
+ \begin{equation}\label{eq:cheegerformula}
+  \kappa_{g_t}(C_t^{-1}X,C_t^{-1}Y)=\kappa_{\g}(X,Y)+\frac{t^3}{4}|[PX,PY]|_Q^2+z_t(X,Y),\qquad z_t\geq 0,
+ \end{equation}
+ where $z_t$ is three times the squared norm of the corresponding $A$-tensor of the submersion $M\times K\to M$. In particular, $g_t$ has nonnegative curvature if $\g$ does. For the case of interest here, we shall need $z_t$ explicitly (Proposition \ref{prop:cheeger-curvature}).
+
+ \section{The Cheeger submersion of \texorpdfstring{$S^2\times S^2$}{S2xS2} and its flat planes}\label{sec:background}
+
+ \subsection{The metric}
+ Let $M=S^2\times S^2\subset\bb R^3\times\bb R^3$ with the product $\g$ of unit round metrics, and consider the diagonal action of $SO(3)$ with $\lie{so}(3)\cong(\bb R^3,\times)$ and $Q$ the Euclidean metric. For $w\in\bb R^3$ put
+ \begin{align*}
+  K_w&=(w\times p_1,w\times p_2),& J_w&=(w\times p_1,-w\times p_2),\\
+  V_w&=(0,w\times p_2)=\h(K_w-J_w).
+ \end{align*}
+ These expressions define smooth vector fields also when $w$ is a smooth $\bb R^3$-valued function on $M$; when $w$ is constant, $K_w$ is the action field of $w$. Since $\g(X,K_w)=\lr{X_1,w\times p_1}+\lr{X_2,w\times p_2}=\lr{p_1\times X_1+p_2\times X_2,w}$,
+ \begin{gather*}
+  P(X)=p_1\times X_1+p_2\times X_2,\qquad \g(X,K_w)=\lr{PX,w},\\
+  P(K_w)=\sum_{i=1}^2p_i\times(w\times p_i)=\sum_{i=1}^2\big(w-\lr{w,p_i}p_i\big).
+ \end{gather*}
+ Let $\Theta_t\co\bb R^3\to\bb R^3$ be the positive operator
+ \begin{equation}\label{eq:Theta}
+  \Theta_tw=t^{-1}w+P(K_w),\qquad \lr{\Theta_tw,w}=t^{-1}|w|^2+|w\times p_1|^2+|w\times p_2|^2 .
+ \end{equation}
+ We use the Cheeger metric rescaled by one half,
+ \begin{equation}\label{eq:g}
+  g_t(X,Y)=\h\g(C_tX,Y)=\h\left(\g(X,Y)-\lr{\Theta_t^{-1}PX,PY}\right),\qquad t>0,
+ \end{equation}
+ where $C_t^{-1}X=X+tK_{PX}$, that is, $C_t^{-1}=1+tK\circ P$. The second expression follows from $C_t=1-K\circ\Theta_t^{-1}\circ P$, which holds because $t\Theta_t=1+tP\circ K$ gives
+ \[(1+tK\circ P)(1-K\circ\Theta_t^{-1}\circ P)=1+tK\circ P-K\circ(t\Theta_t)\circ\Theta_t^{-1}\circ P=1,\]
+ together with $\g(K_{\Theta_t^{-1}PX},Y)=\lr{\Theta_t^{-1}PX,PY}$. Equivalently, since $Pv^\sharp=\sum_i\lambda(K_{e_i})e_i$ for a covector $\lambda=\g(v^\sharp,\cdot)$, the cometric is
+ \begin{equation}\label{eq:inverse}
+  g_t^{-1}(\lambda,\mu)=2\,\mu(C_t^{-1}\lambda^\sharp)=2\Big(\g^{-1}(\lambda,\mu)+t\sum_{i}\lambda(K_{e_i})\,\mu(K_{e_i})\Big).
+ \end{equation}
+ The diagonal action of the full orthogonal group $O(3)$, $\R\cdot(p_1,p_2)=(\R p_1,\R p_2)$, is isometric for $g_t$: for $\R\in O(3)$ one has $P(\R X)=\det(\R)\,\R\,P(X)$ at $\R\cdot p$ and $\Theta_{t,\R\cdot p}\circ\R=\R\circ\Theta_{t,p}$, so that \eqref{eq:g} is preserved.
+
+ \begin{lemma}\label{lem:submersion}
+  The map $\pr_1\co(M,g_t)\to(S^2,\check g_0)$ is a Riemannian submersion for $\check g_0=\frac{1}{2(1+t)}g_{S^2}$. Its horizontal distribution is the graph of
+  \[L_0X_1=\frac{t}{1+t}(p_1\times X_1)\times p_2.\]
+ \end{lemma}
+ \begin{proof}
+  Let $\lambda$ be a covector on $T_{p_1}S^2$, pulled back to $(\lambda,0)$, and let $\lambda^\sharp\in T_{p_1}S^2$ be its round dual. Then $\lambda(K_{e_i})=\lr{\lambda^\sharp,e_i\times p_1}=\lr{p_1\times\lambda^\sharp,e_i}$, so $\sum_i\lambda(K_{e_i})^2=|p_1\times\lambda^\sharp|^2=|\lambda|^2$, and \eqref{eq:inverse} gives $g_t^{-1}((\lambda,0),(\lambda,0))=2(1+t)|\lambda|^2$. This is the cometric characterization of a Riemannian submersion onto $\check g_0$. The $g_t$-dual of $(\lambda,0)$ is the horizontal vector
+  \[2C_t^{-1}(\lambda^\sharp,0)=2(\lambda^\sharp,0)+2tK_{p_1\times\lambda^\sharp}=\big(2(1+t)\lambda^\sharp,\ 2t(p_1\times\lambda^\sharp)\times p_2\big),\]
+  where we used $(p_1\times v)\times p_1=v$ for $v\perp p_1$. Writing $X_1=2(1+t)\lambda^\sharp$, its second component is $L_0X_1$.
+ \end{proof}
+
+ \subsection{Curvature}
+ The next proposition makes \eqref{eq:cheegerformula} explicit for $g_t$, with the normalization \eqref{eq:g}.
+
+ \begin{proposition}\label{prop:cheeger-curvature}
+  Let $X,Y\in T_pM$, $x=C_tX$, $y=C_tY$, and define
+  \begin{align*}
+   E_t(x,y)&=|x_1\times y_1|^2+|x_2\times y_2|^2+\frac{t^3}{4}|Px\times Py|^2,\\
+   v_t(x,y)&=2(x_1\times y_1+x_2\times y_2)+t\,Px\times Py .
+  \end{align*}
+  Then
+  \begin{equation}\label{eq:background-curvature}
+   \kappa_{g_t}(X,Y)=\h E_t(x,y)+\frac38\lr{\Theta_t^{-1}v_t(x,y),v_t(x,y)}.
+  \end{equation}
+  In particular $\kappa_{g_t}(X,Y)\geq\h E_t(x,y)\geq0$, and $\kappa_{g_t}(X,Y)=0$ if and only if $E_t(x,y)=0$.
+ \end{proposition}
+ \begin{proof}
+  Let $N=M\times SO(3)$ carry the metric $\g+t^{-1}Q$, so that $\psi(p,k)=k^{-1}p$ is a Riemannian submersion onto $(M,2g_t)$. At $(p,e)$ one has $d\psi(Y,\xi)=Y-K_\xi$, so the vertical space of $\psi$ consists of the vectors $(K_w,w)$, $w\in\bb R^3$, whose squared norm is $\g(K_w,K_w)+t^{-1}|w|^2=\lr{\Theta_tw,w}$. A vector $(Y,\xi)$ is horizontal if and only if $\g(Y,K_w)+t^{-1}\lr{\xi,w}=0$ for all $w$, i.e., $PY+t^{-1}\xi=0$. Since $d\psi(x,-tPx)=x+tK_{Px}=C_t^{-1}x$, the horizontal lift of $X\in T_pM$ is $\widetilde X=(x,-tPx)$ with $x=C_tX$.
+
+  Let $\Lambda$ be the $\bb R^3$-valued one-form on $N$ given by $\Lambda(Y,\xi)=PY+t^{-1}\omega(\xi)$, where $\omega$ is the right-invariant Maurer--Cartan form of $SO(3)$ and $\lie{so}(3)\cong\bb R^3$. A vector is horizontal if and only if $\Lambda$ vanishes on it, and $\Lambda(K_w,w)=P(K_w)+t^{-1}w=\Theta_tw$; hence the vertical part of $(Y,\xi)$ is the action field of $\Theta_t^{-1}\Lambda(Y,\xi)$. For horizontal fields, $\Lambda([\widetilde X,\widetilde Y])=-d\Lambda(\widetilde X,\widetilde Y)$, so the vertical part of $[\widetilde X,\widetilde Y]$ is the action field of $-\Theta_t^{-1}d\Lambda(\widetilde X,\widetilde Y)$, and
+  \[|[\widetilde X,\widetilde Y]^{\cal V}|^2=\lr{\Theta_t^{-1}d\Lambda(\widetilde X,\widetilde Y),d\Lambda(\widetilde X,\widetilde Y)}.\]
+  On $M$, $P=\sum_ip_i\times dp_i$, whose exterior derivative is $(Y,Z)\mapsto2(Y_1\times Z_1+Y_2\times Z_2)$, while the Maurer--Cartan equation gives $d\omega(\xi,\zeta)=\xi\times\zeta$ at $e$. Hence
+  \[d\Lambda(\widetilde X,\widetilde Y)=2(x_1\times y_1+x_2\times y_2)+t^{-1}(-tPx)\times(-tPy)=v_t(x,y).\]
+  On the other hand, the curvature of $\g+t^{-1}Q$ on the horizontal plane is
+  \[\kappa_{\g}(x,y)+t^{-1}\kappa_Q(tPx,tPy)=|x_1\times y_1|^2+|x_2\times y_2|^2+\frac{t^3}4|Px\times Py|^2=E_t(x,y),\]
+  since $\kappa_{\g}(x,y)=|x_1\times y_1|^2+|x_2\times y_2|^2$ for the product of unit spheres and $\kappa_Q(U,W)=\frac14|U\times W|^2$ for the bi-invariant metric $Q$. The Gray--O'Neill formula $\kappa_{2g_t}(X,Y)=\kappa_{\g+t^{-1}Q}(\widetilde X,\widetilde Y)+\frac34|[\widetilde X,\widetilde Y]^{\cal V}|^2$, together with $\kappa_{2g_t}=2\kappa_{g_t}$, gives \eqref{eq:background-curvature}. The last two assertions follow from the positivity of $\Theta_t$ and from the fact that $v_t(x,y)=0$ whenever $E_t(x,y)=0$.
+ \end{proof}
+
+ \begin{corollary}\label{cor:zero}
+  Let $t>0$. A plane $\sigma\subset T_pM$ satisfies $\sec_{g_t}(\sigma)=0$ if and only if there is a unit vector $b$ with $\lr{b,p_1}=\lr{b,p_2}=0$ such that
+  \[\sigma=\spann\{(b\times p_1,0),(0,b\times p_2)\}.\]
+ \end{corollary}
+ \begin{proof}
+  The map $C_t$ preserves the planes in the statement: $P(b\times p_1,0)=p_1\times(b\times p_1)=b$ and $P(0,b\times p_2)=b$, so $C_t^{-1}$ adds multiples of $K_b=(b\times p_1,b\times p_2)$, which lies in the plane. By Proposition \ref{prop:cheeger-curvature} it therefore suffices to determine the planes $\spann\{x,y\}$ with $E_t(x,y)=0$. If $x_1\times y_1=0$ and $x_2\times y_2=0$, the projections of $\spann\{x,y\}$ to both factors have rank at most one, hence the plane is spanned by $(u_1,0)$ and $(0,u_2)$ with $u_i\in T_{p_i}S^2$ nonzero. The remaining condition is that $P(u_1,0)=p_1\times u_1$ and $P(0,u_2)=p_2\times u_2$ are parallel. Let $b$ be the unit vector in the direction of $p_1\times u_1$; then $b\perp p_1$, and $b\parallel p_2\times u_2$ gives $b\perp p_2$. Thus $u_1\parallel b\times p_1$ and $u_2\parallel b\times p_2$. The converse is immediate.
+ \end{proof}
+ We stress that the statement holds for every $t>0$ and at every point, including the diagonal $p_1=p_2$ and the antidiagonal $p_1=-p_2$, where a whole circle of vectors $b$ is admissible. The inequality $\kappa_{g_t}(X,Y)\geq\h E_t(x,y)$ is the lower bound of \cite[Proposition 1.3]{ziller-muter}, which is also the starting point of the quadratic estimate for $t=1$ in \cite[Appendix B]{brendle-hung}.
+
+ \subsection{The flat tori}
+ For a unit vector $b$ consider the torus $T_b=(S^2\cap b^\perp)^2$. The simultaneous reflection $r_b$ of both factors across $b^\perp$ is a $g_t$-isometry with fixed point set $T_b$, hence $T_b$ is totally geodesic. Choosing an oriented orthonormal basis of $b^\perp$ gives angular coordinates $(\phi_1,\phi_2)$ on $T_b$, with $\partial_{\phi_1}=(b\times p_1,0)$ and $\partial_{\phi_2}=(0,b\times p_2)$. Since $p_1,p_2\perp b$, one has $\Theta_tb=(t^{-1}+2)b$, i.e., $\Theta_t^{-1}b=\frac{t}{1+2t}b$, and $P\partial_{\phi_1}=P\partial_{\phi_2}=b$. Hence, by \eqref{eq:g},
+ \begin{equation}\label{eq:torusg}
+  \begin{gathered}
+   g_t(\partial_{\phi_i},\partial_{\phi_j})=\h\left(\delta_{ij}-\frac{t}{1+2t}\right),\\
+   \text{i.e.,}\quad g_t|_{T_b}=\h\left(I_2-\frac{t}{1+2t}\begin{pmatrix}1&1\\1&1\end{pmatrix}\right),
+  \end{gathered}
+ \end{equation}
+ so $T_b$ is flat for every $t>0$. By Corollary \ref{cor:zero}, the planes of zero curvature are exactly the tangent planes of the tori $T_b$. We put $q=1+2t$ and use the frame
+ \begin{equation}\label{eq:frame}
+  \begin{gathered}
+   X=K_b=\partial_{\phi_1}+\partial_{\phi_2},\qquad Y=-J_b=-\partial_{\phi_1}+\partial_{\phi_2},\\
+   H_b=qK_b+J_b=qX-Y=2(1+t)\partial_{\phi_1}+2t\partial_{\phi_2}.
+  \end{gathered}
+ \end{equation}
+ These fields have constant coefficients and are therefore parallel along the flat torus $T_b$. By \eqref{eq:torusg},
+ \[|X|^2_{g_t}=\h\Big(2-\frac{4t}{1+2t}\Big)=\frac1q,\qquad |Y|^2_{g_t}=1,\qquad g_t(X,Y)=0,\qquad |X\wedge Y|^2_{g_t}=\frac1q.\]
+ By Lemma \ref{lem:submersion}, the horizontal lift of $b\times p_1$ is $(b\times p_1,\frac{t}{1+t}(p_1\times(b\times p_1))\times p_2)=\partial_{\phi_1}+\frac t{1+t}\partial_{\phi_2}$, since $(p_1\times(b\times p_1))\times p_2=b\times p_2$. Hence $H_b=2(1+t)\big(\partial_{\phi_1}+\frac t{1+t}\partial_{\phi_2}\big)$ spans the horizontal tangent line of $T_b$.
+
+ We denote by $\cal Z\subset\Gr_2(TM)$ the set of planes of zero curvature. Unit vectors $b$ and $-b$ give the same torus, and $\cal Z$ is a compact smooth torus bundle over $\bb RP^2$. Indeed, the points $(p_1,p_2,[b])$ with $p_i\perp b$ form the fiber product of two unit circle bundles of $b^\perp$. Their map to $\cal Z$ sends each point to $T_{(p_1,p_2)}T_b$. To obtain its smooth local inverse, choose a vector $(v_1,v_2)$ in the plane with $v_1\ne0$ smoothly locally. Then $[b]=[p_1\times v_1]$, also at $p_1=\pm p_2$. The torus over $[e_z]$ will be called the \emph{equatorial torus} and denoted $\Sigma=T_{e_z}$; we use on it the angular coordinates of the standard basis, $p_i=(\cos\theta_i,\sin\theta_i,0)$, and the measure $d\theta_1d\theta_2/(2\pi)^2$. For a unit vector $b$ we write $b_x=\lr{b,e_x}$, and similarly for $b_y,b_z$, and set $\rho=b_x^2+b_y^2=1-b_z^2$.
+
+ \subsection{Transverse slices}\label{ssec:latitude}
+ In order to study the curvature near $\cal Z$ uniformly, including near the planes over the diagonal and the antidiagonal, we use the following four-parameter transverse families. Fix $\delta\in\bb R$ and write $c_\delta=\cos\delta$, $s_\delta=\sin\delta$. For $z=(r,u,v,w)\in\bb R^4$ let
+ \[k_r=\frac{1-r^2}{1+r^2},\qquad l_r=\frac{2r}{1+r^2},\]
+ so that $k_r^2+l_r^2=1$, and consider the point and the two tangent vectors
+ \begin{align*}
+  p(z)&=\big(e_x,\ (k_rc_\delta,k_rs_\delta,l_r)\big),\\
+  x(z)&=\big(e_y,\ v\,n_r\big),\qquad n_r=(-l_rc_\delta,-l_rs_\delta,k_r),\\
+  y(z)&=\big(u\,e_z,\ (-s_\delta,c_\delta,0)+w\,n_r\big).
+ \end{align*}
+ Thus the first point is fixed, the second point moves along its meridian to the (stereographic) latitude $r$, the vector $n_r$ is the unit tangent to this meridian, and $u,v,w$ are graph coordinates for the plane. The \emph{transverse slice} at the angle $\delta$ is the family of planes $\sigma_\delta(z)=\spann\{C_t^{-1}x(z),C_t^{-1}y(z)\}\subset T_{p(z)}M$. At $z=0$ it is the tangent plane of $\Sigma$ at $(e_x,(c_\delta,s_\delta,0))$. For $\R\in O(3)$ the rotated slice $\R\cdot\sigma_\delta$ is its image under the isometric diagonal action; its central plane is the tangent plane of $T_{\R e_z}$ at $(\R e_x,\R(c_\delta,s_\delta,0))$.
+
+ \begin{lemma}\label{lem:energy}
+  At $t=1$, and for all $\delta$ and $z$,
+  \begin{gather*}
+   E_1(x(z),y(z))=u^2+v^2+\frac14\left((c_\delta u+w-vk_r)^2+(s_\delta u+l_r)^2(1+v^2)\right),\\
+   l_r^2+u^2+v^2+w^2\leq 12\,E_1(x(z),y(z)).
+  \end{gather*}
+ \end{lemma}
+ \begin{proof}
+  Write $p_2=p_2(z)=(k_rc_\delta,k_rs_\delta,l_r)$. A direct computation gives $p_2\times n_r=(s_\delta,-c_\delta,0)$ and $n_r\times(-s_\delta,c_\delta,0)=-p_2$. Hence
+  \[x_1\times y_1=e_y\times u\,e_z=u\,e_x,\qquad x_2\times y_2=v\,n_r\times(-s_\delta,c_\delta,0)=-v\,p_2,\]
+  so $|x_1\times y_1|^2+|x_2\times y_2|^2=u^2+v^2$. Next,
+  \begin{align*}
+   Px&=e_x\times e_y+v\,p_2\times n_r=(vs_\delta,-vc_\delta,1),\\
+   Py&=e_x\times u\,e_z+p_2\times(-s_\delta,c_\delta,0)+w\,p_2\times n_r\\
+   &=(-l_rc_\delta+ws_\delta,\,-u-l_rs_\delta-wc_\delta,\,k_r),
+  \end{align*}
+  and, with $A_0=c_\delta u+w-vk_r$ and $B_0=-(s_\delta u+l_r)$, one finds $Px\times Py=(A_0c_\delta-B_0s_\delta,\,A_0s_\delta+B_0c_\delta,\,vB_0)$, so that $|Px\times Py|^2=A_0^2+B_0^2(1+v^2)$. This gives the formula for $E_1$, since $t^3/4=1/4$. For the inequality, $w=A_0-c_\delta u+vk_r$ and $l_r=-B_0-s_\delta u$ give $w^2\leq3(A_0^2+u^2+v^2)$ and $l_r^2\leq2(B_0^2+u^2)$, hence
+  \[l_r^2+u^2+v^2+w^2\leq6(u^2+v^2)+3A_0^2+2B_0^2\leq12\Big(u^2+v^2+\frac{A_0^2}4+\frac{B_0^2}4\Big)\leq12E_1.\qedhere\]
+ \end{proof}
+ The constant is independent of $\delta$; in particular, no inverse powers of $\sin\delta$ occur.
+
+ \begin{proposition}\label{prop:hessian}
+  Let $\kappa_\delta(z)=\kappa_{g_t}(C_t^{-1}x(z),C_t^{-1}y(z))$ and let $\sec_\delta(z)$ be the corresponding sectional curvature. Then $\kappa_\delta(0)=\sec_\delta(0)=0$, the differentials vanish at $z=0$, and for all $\eta\in\bb R^4$
+  \[d^2\kappa_\delta(0)(\eta,\eta)\geq\frac{\min(1,t^3)}{12}|\eta|^2,\qquad d^2\sec_\delta(0)(\eta,\eta)\geq \frac{\min(1,t^3)}{6(1+2t)}|\eta|^2,\]
+  uniformly in $\delta$. In particular $d^2\kappa_\delta(0)(\eta,\eta)\geq|\eta|^2/96$ for $t\geq 1/2$, and $d^2\sec_\delta(0)(\eta,\eta)\geq|\eta|^2/240$ for $1/2\le t\leq 2$.
+ \end{proposition}
+ \begin{proof}
+  By Proposition \ref{prop:cheeger-curvature} applied to $X=C_t^{-1}x(z)$, $Y=C_t^{-1}y(z)$, and since $E_t\geq\min(1,t^3)E_1$ termwise, we get $\kappa_\delta(z)\geq\h E_t\ge\h\min(1,t^3)E_1(x(z),y(z))\geq\frac{\min(1,t^3)}{24}(l_r^2+u^2+v^2+w^2)$ by Lemma \ref{lem:energy}. As $\kappa_\delta(0)=0$ and $\kappa_\delta\geq0$, the differential vanishes at $0$; since $l_r^2=4r^2+O(r^4)$, the bound gives $\h d^2\kappa_\delta(0)(\eta,\eta)\geq\frac{\min(1,t^3)}{24}|\eta|^2$. For the sectional curvature one divides by the squared area of the slice frame; at $z=0$, $x(0)=(e_y,0)$ and $y(0)=(0,(-s_\delta,c_\delta,0))$ have $Px(0)=Py(0)=e_z$, so by \eqref{eq:g} the Gram matrix of $C_t^{-1}x(0), C_t^{-1}y(0)$ is $\h\begin{pmatrix}1+t&t\\t&1+t\end{pmatrix}$, with determinant $q/4$. Since $\kappa_\delta$ vanishes to second order at the origin, only this value enters the Hessian of $\sec_\delta$, and the stated (non-optimal) constant follows.
+ \end{proof}
+
+ \begin{lemma}\label{lem:coverage}
+  Every plane of zero curvature is the central plane of a rotated transverse slice $\R\cdot\sigma_\delta$ with $\lr{\R e_z,e_z}\geq 0$. For every $\R$ and $\delta$, every plane sufficiently close to the central plane of $\R\cdot\sigma_\delta$ is, up to the choice of spanning vectors, a plane $\R'\cdot\sigma_{\delta'}(z)$ with $(\R',\delta',z)$ close to $(\R,\delta,0)$. Moreover, for every $r_0>0$ there is an open neighborhood of $\cal Z$ in $\Gr_2(TM)$ all of whose planes belong to slices of normal radius smaller than $r_0$.
+ \end{lemma}
+ \begin{proof}
+  Let $\sigma$ be a flat plane at $p$. By Corollary \ref{cor:zero}, $\sigma$ is the tangent plane of $T_b$ at $p$ for a unit vector $b\perp p_1,p_2$, and replacing $b$ by $-b$ we may assume $\lr{b,e_z}\geq0$. Let $\R\in O(3)$ be given by $\R e_x=p_1$, $\R e_y=b\times p_1$, $\R e_z=b$. Since $p_2\perp b$, there is $\delta$ with $p_2=\R(c_\delta,s_\delta,0)$, and $\sigma$ is the central plane of $\R\cdot\sigma_\delta$. For the second assertion consider the map $(\R,\delta,z)\mapsto \R\cdot\sigma_\delta(z)$ from $O(3)\times\bb R\times\bb R^4$ to $\Gr_2(TM)$; both have dimension eight. Its restriction to $z=0$ is a local diffeomorphism onto the four-dimensional manifold $\cal Z$. If the differential in a direction $\eta\in\bb R^4$ were tangent to $\cal Z$, then, since the sectional curvature of $g_t$ is nonnegative and vanishes on $\cal Z$, its Hessian along the slice would vanish on $\eta$, contradicting Proposition \ref{prop:hessian}. Hence the differential is an isomorphism, and the inverse function theorem gives the second assertion. The last one follows from the second and the compactness of $\cal Z$.
+ \end{proof}
+ Finally, since $\Gr_2(TM)$ is compact, the sectional curvature of $g_t$ has a positive lower bound on the complement of any open neighborhood of $\cal Z$, and this persists under sufficiently small perturbations in the $C^2$ topology.
+
+ \section{Perturbations preserving the submersion}\label{sec:submersion-perturbations}
+
+ \subsection{Prescribing the mixed terms and the metric on the fibers}\label{ssec:prescribed}
+ Let $k_1,k_2,k_3$ be smooth symmetric $2$-tensors on $M$ and let $\check g_s$ be a smooth family of metrics on $S^2$ with $\check g_0$ as in Lemma \ref{lem:submersion}. For $|s|$ small, let $\widetilde g_s$ be the metric whose mixed terms and restriction to the fibers are those of $g_t+sk_1+s^2k_2+s^3k_3$, and whose part along the first factor is determined by \eqref{eq:schur} with $\check g_s$. By Lemma \ref{lem:schur}, $\widetilde g_s$ is a Riemannian metric for which $\pr_1\co(M,\widetilde g_s)\to(S^2,\check g_s)$ is a Riemannian submersion, and $\widetilde g_0=g_t$. Every metric with these mixed terms and this restriction to the fibers, for which $\pr_1$ is a Riemannian submersion onto $\check g_s$, is of this form.
+
+ The Taylor coefficients $h_j=[s^j]\widetilde g_s$ are conveniently described using the $g_t$-horizontal distribution $\cal H_0$ of Lemma \ref{lem:submersion}. Since the vertical distribution does not depend on $s$, Lemma \ref{lem:schur} and its proof hold verbatim with $TB\oplus0$ replaced by $\cal H_0$, and $g_t$ has no mixed terms with respect to $\cal H_0\oplus\cal V$. For a symmetric $2$-tensor $k$ let $\Phi_k\co\cal H_0\to\cal V$ be defined by $g_t(\Phi_kX,V)=k(X,V)$ for all $V\in\cal V$, and write $\Phi_i=\Phi_{k_i}$ and $\check h_i=[s^i]\check g_s$. In this splitting, the map of Lemma \ref{lem:schur} for $\widetilde g_s$ is $\Phi_{\widetilde g_s}=(1+s\,\mathsf G_1+s^2\mathsf G_2)^{-1}(s\Phi_1+s^2\Phi_2)+O(s^3)$, where $\mathsf G_i$ is the $g_t$-symmetric endomorphism of $\cal V$ with $g_t(\mathsf G_iU,V)=k_i(U,V)$. Substituting in \eqref{eq:schur} and collecting powers of $s$ gives, for $X,Y\in\cal H_0$,
+ \begin{align}
+  h_1(X,Y)&=\check h_1(d\pr_1X,d\pr_1Y),\label{eq:h1}\\
+  h_2(X,Y)&=\check h_2(d\pr_1X,d\pr_1Y)+g_t(\Phi_1X,\Phi_1Y),\label{eq:h2}\\
+  h_3(X,Y)&=\check h_3(d\pr_1X,d\pr_1Y)+g_t(\Phi_2X,\Phi_1Y)+g_t(\Phi_1X,\Phi_2Y)-k_1(\Phi_1X,\Phi_1Y),\label{eq:h3}
+ \end{align}
+ while $h_j(X,V)=k_j(X,V)$ and $h_j(U,V)=k_j(U,V)$ for $U,V\in\cal V$. Indeed, $\widetilde g_s((0,\Phi X),(0,\Phi Y))$ with $\Phi=\Phi_{\widetilde g_s}$ equals $s^2g_t(\Phi_1X,\Phi_1Y)$ at order two, and at order three equals $g_t(\Phi_2X,\Phi_1Y)+g_t(\Phi_1X,\Phi_2Y)-2g_t(\mathsf G_1\Phi_1X,\Phi_1Y)+k_1(\Phi_1X,\Phi_1Y)$, which is the expression in \eqref{eq:h3} since $g_t(\mathsf G_1\Phi_1X,\Phi_1Y)=k_1(\Phi_1X,\Phi_1Y)$. In particular, adding at order $r$ a tensor $k$ with $k|_{\cal H_0\times\cal H_0}=0$ changes $h_r$ by exactly $k$ and leaves $h_1,\ldots,h_{r-1}$ unchanged. The first variation is thus subject to the linear condition \eqref{eq:h1}, while \eqref{eq:h2} and \eqref{eq:h3} contain genuinely nonlinear terms.
+
+ \begin{remark}
+  The nonlinearity of \eqref{eq:schur} is already visible for affine interpolation. Let $g_0,g_1$ be metrics with the same restriction to the fibers, for which $\pr_1$ is a Riemannian submersion onto $\check g_0,\check g_1$ respectively, and let $\Phi_0,\Phi_1$ be the corresponding maps of Lemma \ref{lem:schur}. For $0<u<1$ the metric $g_u=(1-u)g_0+ug_1$ has $\Phi_{g_u}=(1-u)\Phi_0+u\Phi_1$, and its part along the first factor is
+  \begin{multline*}
+   \check g_u(X_1,Y_1)+g_u((0,\Phi_{g_u}X_1),(0,\Phi_{g_u}Y_1))\\
+   +u(1-u)\,g_0((0,(\Phi_0-\Phi_1)X_1),(0,(\Phi_0-\Phi_1)Y_1)),
+  \end{multline*}
+  with $\check g_u=(1-u)\check g_0+u\check g_1$; this follows from the identity $(1-u)a^2+ub^2=((1-u)a+ub)^2+u(1-u)(a-b)^2$. Hence $\pr_1\co(M,g_u)\to(B,\check g_u)$ is a Riemannian submersion if and only if $\Phi_0=\Phi_1$, that is, if and only if $g_0$ and $g_1$ have the same horizontal distribution. The extra term is the discrepancy from the prescribed affine base metric in this convex interpolation \cite{cavenaghi-galindo-speranca}.
+ \end{remark}
+
+ \subsection{The first variation on the flat tori}
+ The following operator computes the first variation of curvature on the planes of $\cal Z$.
+
+ \begin{lemma}\label{lem:linear}
+  Let $h$ be a symmetric $2$-tensor. At the tangent planes of $T_b$, with $X,Y$ as in \eqref{eq:frame},
+  \[\frac{d}{ds}\Big|_{s=0}\kappa_{g_t+sh}(X,Y)=\Lop_b(h):=-\h\left(X^2h(Y,Y)+Y^2h(X,X)-2XYh(X,Y)\right),\]
+  where $X,Y$ act as derivations on functions on $T_b$. For a smooth function $f$ and constant vectors $w,v\in\bb R^3$,
+  \begin{equation}\label{eq:operator}
+   \Lop_b(fV_w^\flat\od V_v^\flat)=\lr{w,b}\lr{v,b}\,\mathscr D_tf,\qquad \mathscr D_t=-\frac{1}{8q^2}H_b^2,
+  \end{equation}
+  and, if $f$ depends only on $\delta=\phi_2-\phi_1$, then $\mathscr D_tf=-\frac{1}{2q^2}f''(\delta)$.
+ \end{lemma}
+ \begin{proof}
+  Since $T_b$ is totally geodesic, its second fundamental form vanishes, and by the Gauss equation the curvature of $g_t+sh$ on $TT_b$ differs from the intrinsic curvature of $(g_t+sh)|_{T_b}$ by terms quadratic in the second fundamental form, hence of order $s^2$. The induced metric $g_t|_{T_b}$ has constant coefficients in the angular coordinates, so its Christoffel symbols vanish and the terms of \eqref{eq:curvXY} quadratic in Christoffel symbols are of order $s^2$; the first-order term is the principal part, which gives the formula for $\Lop_b$.
+
+  For the second assertion, we compute the entries of $V_w^\flat$ in the frame. Using \eqref{eq:g}, $\g(V_w,X)=\lr{w\times p_2,b\times p_2}=\lr{w,b}$, $PV_w=p_2\times(w\times p_2)=w-\lr{w,p_2}p_2$, $PX=2b$ and $\Theta_t^{-1}b=\frac tqb$, so that
+  \[V_w^\flat(X)=\h\Big(\lr{w,b}-\frac{2t}q\lr{w,b}\Big)=\frac{\lr{w,b}}{2q},\qquad V_w^\flat(Y)=\h\lr{w,b},\]
+  the latter because $\g(V_w,Y)=\lr{w,b}$ and $PY=-b+b=0$. Thus the entries of $h=fV_w^\flat\od V_v^\flat$ in the frame are
+  \[h(X,X)=\frac{\lr{w,b}\lr{v,b}}{4q^2}f,\qquad h(Y,Y)=\frac{\lr{w,b}\lr{v,b}}{4}f,\qquad h(X,Y)=\frac{\lr{w,b}\lr{v,b}}{4q}f,\]
+  and, since $X$ and $Y$ commute,
+  \[\Lop_b(h)=-\frac{\lr{w,b}\lr{v,b}}{8q^2}\left(q^2X^2-2qXY+Y^2\right)f=-\frac{\lr{w,b}\lr{v,b}}{8q^2}(qX-Y)^2f,\]
+  which is \eqref{eq:operator} because $H_b=qX-Y$. Finally $H_b\delta=(2(1+t)\partial_{\phi_1}+2t\partial_{\phi_2})(\phi_2-\phi_1)=-2$, so $H_b^2f(\delta)=4f''(\delta)$.
+ \end{proof}
+
+ \subsection{The prescribed data}
+ Since $V_w$ is vertical, $V_w^\flat$ annihilates $\cal H_0$; the tensors built from such covectors are the ones used to correct the curvature at orders two and three.
+
+ \begin{definition}\label{def:data}
+  Fix parameters $A,B,c,d\in\bb R$ and smooth functions $f_{aa}$, $f_{bb}$, $f_{ab}$, $\varphi_{ad}$, $\varphi_{bd}$, $\chi$ on $M$, called the \emph{correction functions}. Put
+  \begin{align*}
+   a&=V_{p_1+p_2}^\flat\od\left(3K_{e_x}^\flat+\tfrac{69}{20}J_{e_x}^\flat\right),\\
+   b'&=5\left(K_{p_1+p_2}^\flat+K_{p_2-p_1}^\flat\right)\od V_{e_y}^\flat-\lr{p_1,p_2}\,V_{p_1+p_2}^\flat\od\left(\tfrac74K_{e_y}^\flat+\tfrac{11}4J_{e_y}^\flat\right),\\
+   h_c&=(K_{e_z}^\flat)^2,\qquad h_d=K_{e_x}^\flat\od V_{e_z}^\flat,
+  \end{align*}
+  and define the prescribed tensors
+  \begin{align*}
+   k_1={}&Aa+Bb'+ch_c+dh_d,\\
+   k_2={}&A^2f_{aa}(V_{e_x}^\flat)^2+B^2f_{bb}(V_{e_y}^\flat)^2+2ABf_{ab}V_{e_x}^\flat\od V_{e_y}^\flat\\
+   &+c^2|K_{e_z}|^2_{g_t}(K_{e_z}^\flat)^2+\tfrac{d^2}{4}|K_{e_x}|^2_{g_t}(V_{e_z}^\flat)^2+cd\,g_t(K_{e_z},K_{e_x})K_{e_z}^\flat\od V_{e_z}^\flat\\
+   &+2Ad\,\varphi_{ad}V_{e_x}^\flat\od V_{e_z}^\flat+2Bd\,\varphi_{bd}V_{e_y}^\flat\od V_{e_z}^\flat,\\
+   k_3={}&\chi\,(V_{e_z}^\flat)^2,
+  \end{align*}
+  and the base metrics
+  \begin{equation}\label{eq:base}
+   \check g_s=\check g_0+\left(sc+s^2c^2|\check K|^2_{\check g_0}\right)(\check K^\flat)^2,\qquad \check K=e_z\times p_1,
+  \end{equation}
+  where the base dual is taken with respect to $\check g_0$. We write $k_2=k_{2,0}+k_{2,1}+k_{2,2}$ for the three lines in the definition of $k_2$.
+ \end{definition}
+
+ The base metrics are uniformly positive: completing the square, with norms and duals taken with respect to $\check g_0$,
+ \[\check g_s(X,X)=\tfrac34|X|^2+\big|\tfrac12X+sc\,\lr{\check K,X}\check K\big|^2,\]
+ as one checks by expanding the right-hand side, so $\check g_s\geq\frac34\check g_0$. The vector field $K_{e_z}$ is projectable, with $d\pr_1K_{e_z}=e_z\times p_1=\check K$; since $\pr_1\co(M,g_t)\to(S^2,\check g_0)$ is a Riemannian submersion, $g_t(K_{e_z},H)=\check g_0(\check K,d\pr_1H)$ for horizontal $H$, i.e., $K_{e_z}^\flat|_{\cal H_0}=\pr_1^*\check K^\flat|_{\cal H_0}$. Every other summand of $k_1$ contains a covector $V_w^\flat$, which vanishes on $\cal H_0$; hence $k_1|_{\cal H_0\times\cal H_0}=c\,\pr_1^*(\check K^\flat)^2$, so $k_1$ satisfies the linear condition \eqref{eq:h1} with $\check h_1=c(\check K^\flat)^2$, and $h_1=k_1$. Likewise $k_3$ vanishes on $\cal H_0$. The tensor $k_{2,1}$ is designed as follows. By the Sherman--Morrison formula,
+ \begin{align*}
+  \big(g_t^{-1}-sc\,K_{e_z}\otimes K_{e_z}\big)^{-1}&=g_t+\frac{sc}{1-sc|K_{e_z}|^2_{g_t}}(K_{e_z}^\flat)^2\\
+  &=g_t+sc(K_{e_z}^\flat)^2+s^2c^2|K_{e_z}|^2_{g_t}(K_{e_z}^\flat)^2+O(s^3),
+ \end{align*}
+Moreover, by the cometric characterization of Riemannian submersions and the projectability of $K_{e_z}$, this family submerges onto $(\check g_0^{-1}-sc\check K\otimes\check K)^{-1}$, whose expansion has the Taylor coefficients \eqref{eq:base}. The first term of $k_{2,1}$ is thus the second Taylor coefficient of this family; it coincides with the tensor $h^{(2)}_{cc}$ of \cite{brendle-hung}. The last two terms of $k_{2,1}$ vanish on $\cal H_0$.
+
+ \begin{proposition}\label{prop:family}
+  For every choice of parameters and correction functions in Definition \ref{def:data} there are smooth families $\widetilde g_s$ of Riemannian metrics on $M$ and $\check g_s$ on $S^2$, $s\in\bb R$, such that $\pr_1\co(M,\widetilde g_s)\to(S^2,\check g_s)$ is a Riemannian submersion for every $s$, $\widetilde g_0=g_t$, and for $|s|$ small $\widetilde g_s$ is the metric of Section \ref{ssec:prescribed} defined by $k_1,k_2,k_3$ and \eqref{eq:base}. The coordinate expressions of $\widetilde g_s$ in the charts of $M$ depend smoothly and jointly on $s$ and on the point.
+ \end{proposition}
+ \begin{proof}
+  The metric of Section \ref{ssec:prescribed} is defined and positive definite as long as the restriction of $g_t+sk_1+s^2k_2+s^3k_3$ to the fibers is positive definite, which by compactness holds for $|s|<s_1$. Replacing $s$ by $\varsigma(s)$, where $\varsigma$ is a smooth function which coincides with the identity near $0$ and takes values in $(-s_1,s_1)$, gives a family defined for all $s$. Smoothness follows from the smoothness of the tensors and of the right-hand side of \eqref{eq:schur}.
+ \end{proof}
+
+ \begin{proposition}\label{prop:first}
+  For every choice of parameters and correction functions, the first variation of the curvature numerator vanishes at every plane of zero curvature of $g_t$: if $\kappa_{g_t}(X,Y)=0$, then $\frac{d}{ds}|_{s=0}\kappa_{\widetilde g_s}(X,Y)=0$. The same holds for the sectional curvature.
+ \end{proposition}
+ \begin{proof}
+  By Lemma \ref{lem:linear} it suffices to show that $\Lop_b(h_1)=0$, where $h_1=k_1$. Along $T_b$ the variable-axis fields are normal to $T_b$: $V_{p_1+p_2}=(0,p_1\times p_2)$ and $K_{p_1\pm p_2}$ have components parallel to $b$, because $p_1,p_2\perp b$. Since every summand of $a$ and $b'$ contains such a field, the restrictions of $a$ and $b'$ to $TT_b\times TT_b$ vanish. For a constant axis $w$ write $w=\lr{w,b}b+w^\perp$; then $K_{w^\perp}$ and $V_{w^\perp}$ are normal to $T_b$, while $K_b=X$ and $V_b=\partial_{\phi_2}$ are tangent. Hence the restrictions of $h_c$ and $h_d$ to $TT_b$ are $b_z^2(K_b^\flat)^2$ and $b_xb_zK_b^\flat\od V_b^\flat$, which have constant coefficients in angular coordinates. Hence all second derivatives in $\Lop_b$ vanish. Since the curvature numerator vanishes at $s=0$, the first variation of the sectional curvature is the first variation of the numerator divided by the squared area.
+ \end{proof}
+
+ \section{Variations of the minimal curvature and a positivity criterion}\label{sec:criterion}
+
+ \subsection{Minimal curvature on transverse slices}
+ A flat plane is described by an orthonormal pair $(p,b)$ in $\bb R^3$ and an angle $\delta$: the rotation $\R=\R_{(p,b)}\in O(3)$ with $\R e_x=p$, $\R e_y=b\times p$, $\R e_z=b$ carries the central plane of $\sigma_\delta$ to the tangent plane of $T_b$ at $(p,\cos\delta\,p+\sin\delta\,b\times p)$. We denote this flat plane by $\sigma(p,b,\delta)$; functions of flat planes near it will be regarded as functions of $(p,b,\delta)$, with $(p,b)$ ranging over orthonormal pairs. Given the family $\widetilde g_s$ of Proposition \ref{prop:family}, put
+ \[u_s(p,b,\delta;z)=\sec_{\widetilde g_s}\left(\R_{(p,b)}\cdot\sigma_\delta(z)\right).\]
+
+ \begin{proposition}\label{prop:moving-minimum}
+  Let $(p_0,b_0)$ be an orthonormal pair and $\delta_0\in\bb R$. There are $r>0$, a neighborhood $W$ of $(0,p_0,b_0,\delta_0)$ and smooth maps $m$, $z_*$ on $W$ with $z_*(0,p_0,b_0,\delta_0)=0$ such that, for $(s,p,b,\delta)\in W$ with $(p,b)$ orthonormal, $z_*(s,p,b,\delta)$ lies in the open $r$-ball, minimizes $u_s(p,b,\delta;\cdot)$ on the closed $r$-ball, and $m(s,p,b,\delta)=u_s(p,b,\delta;z_*(s,p,b,\delta))$.
+ \end{proposition}
+ \begin{proof}
+  At $s=0$, the function $u_0(p,b,\delta;\cdot)$ vanishes at $z=0$ with vanishing differential and with Hessian bounded below uniformly (Proposition \ref{prop:hessian}). The implicit function theorem applied to $\partial_zu_s=0$ gives a smooth family of critical points, and the uniform Hessian bound shows that it is the minimum on a fixed small ball for all nearby parameters.
+ \end{proof}
+
+ \begin{definition}
+  For $n\geq0$ put $m^{(n)}(p,b,\delta)=\partial_s^nm(0,p,b,\delta)$, the $n$-th derivative at $s=0$ of the minimal sectional curvature on the slice through $\sigma(p,b,\delta)$.
+ \end{definition}
+ The derivatives $m^{(n)}$ do not depend on the radius $r$, on the choice of the minimizing planes, or on the family $\widetilde g_s$ away from a neighborhood of $s=0$. By construction, $m^{(0)}=0$.
+
+ \begin{lemma}\label{lem:firstjet}
+  $m^{(1)}(p,b,\delta)=0$ for every orthonormal pair $(p,b)$ and every $\delta\in\bb R$.
+ \end{lemma}
+ \begin{proof}
+  Let $\mu(s)=m(s,p,b,\delta)$ and $\nu(s)=u_s(p,b,\delta;0)$, the curvature of the central plane. Then $\mu\leq\nu$, $\mu(0)=\nu(0)=0$, and $\nu'(0)=0$ by Proposition \ref{prop:first}, so $\nu(s)=O(s^2)$. Dividing $\mu(s)\leq\nu(s)$ by $s$ and letting $s\to0^\pm$ gives $\mu'(0)\leq0$ and $\mu'(0)\geq0$.
+ \end{proof}
+
+ \subsection{The criterion}
+ \begin{theorem}\label{thm:criterion}
+  Suppose that for every $(p,b,\delta)$ with $\lr{b,e_z}\geq0$ the following hold: $m^{(2)}\geq0$ at all $(p',b',\delta')$ near $(p,b,\delta)$, and if $m^{(2)}(p,b,\delta)=0$ then $m^{(3)}(p,b,\delta)>0$. Then $\widetilde g_s$ has positive sectional curvature for every sufficiently small $s>0$.
+ \end{theorem}
+ \begin{proof}
+  Fix $(p,b,\delta)$. By Taylor's theorem, Lemma \ref{lem:firstjet} and the smoothness of $m$, there are $C$ and a neighborhood $U$ of $(p,b,\delta)$ such that
+  \[\Big|m(s,\cdot)-\frac{s^2}2m^{(2)}-\frac{s^3}6m^{(3)}\Big|\leq Cs^4\qquad\text{on }U.\]
+  If $m^{(2)}(p,b,\delta)>0$, then, shrinking $U$, $m^{(2)}\geq\kappa_0>0$ and $|m^{(3)}|\leq C$ on $U$, so $m(s,\cdot)\geq\frac{s^2}2\kappa_0-Cs^3-Cs^4>0$ for $0<s<s_0$. If $m^{(2)}(p,b,\delta)=0$, then, shrinking $U$, $m^{(3)}\geq\kappa_0>0$ and $m^{(2)}\geq0$ on $U$, so $m(s,\cdot)\geq\frac{s^3}6\kappa_0-Cs^4>0$ for $0<s<s_0$. Since $m$ is the minimum of the sectional curvature on the slices, the curvature is positive on all planes of the slices parametrized by $U$, for $0<s<s_0$. By Lemma \ref{lem:coverage} and the compactness of $\cal Z$, finitely many such sets cover an open neighborhood of $\cal Z$ in $\Gr_2(TM)$; on its complement the curvature of $g_t$ has a positive lower bound, which persists for small $s$.
+ \end{proof}
+
+ Theorem \ref{thm:criterion} is a variant of \cite[Theorems 2.11 and 2.12]{brendle-hung}. There, the corresponding statement is proved with slices consisting of planes at a fixed base point, away from the diagonal and the antidiagonal, together with a density argument; here the transverse slices are smooth through these planes, and no density argument is needed.
+
+ \begin{corollary}\label{cor:sign}
+  Suppose that for every $(p,b,\delta)$ with $\lr{b,e_z}\geq0$ one has $m^{(2)}\geq0$ near $(p,b,\delta)$, and that there is $\mu\neq0$ such that $m^{(3)}(p,b,\delta)=\mu$ whenever $\lr{b,e_z}\ge 0$ and $m^{(2)}(p,b,\delta)=0$. Then there are metrics $\widetilde g_s$ of positive sectional curvature for which $\pr_1$ is a Riemannian submersion.
+ \end{corollary}
+ \begin{proof}
+  If $\mu>0$, this is Theorem \ref{thm:criterion}. If $\mu<0$, apply Theorem \ref{thm:criterion} to the family $s\mapsto\widetilde g_{-s}$, for which each $m^{(n)}$ is multiplied by $(-1)^n$, and for which $\pr_1$ is still a Riemannian submersion.
+ \end{proof}
+
+ \subsection{The second and third variations near the equatorial torus}\label{ssec:normalized}
+ The set $\cal Z$ is a torus bundle over $\bb RP^2$ and $\Sigma$ is its fiber over $[e_z]$. Near $\Sigma$ we parametrize flat planes by the angular coordinates $\theta=(\theta_1,\theta_2)$ of their base points and by local coordinates $\vartheta\in\bb R^2$ on $\bb RP^2$ near $[e_z]$, given by the axis
+ \[b(\vartheta)=(\sin\vartheta_1\cos\vartheta_2,\ \sin\vartheta_2,\ \cos\vartheta_1\cos\vartheta_2),\]
+ so that $b(0)=e_z$ and $(b_x,b_y)=\vartheta+O(|\vartheta|^2)$; thus $\rho$ is comparable to $|\vartheta|^2$. For a function on $\cal Z$, its \emph{normal differential} along $\Sigma$ is its differential in the variables $\vartheta$ at $\vartheta=0$. We set
+ \[V^{(2)}(\vartheta,\theta)=\frac{m^{(2)}}{2q},\qquad V^{(3)}(\theta)=\frac{m^{(3)}}{6q}\Big|_{\vartheta=0}.\]
+ At generic points, where $\sin(\theta_2-\theta_1)\ne0$, the planes at a fixed base point form a transverse slice to $\cal Z$. For the quadratic coefficient the squared area $1/q$ of the frame \eqref{eq:frame} converts the sectional variation to the numerator variation. The cubic conversion used in Appendix \ref{app:certificate} also requires the critical-zero condition in the following proposition.
+
+ \begin{proposition}\label{prop:fixed-base}
+  At a generic point, write nearby planes at that base point as graphs over the flat plane, using its $g_t$-orthogonal complement. Evaluate the numerator in the graph lifts of the angular frame $X,Y$ from \eqref{eq:frame}. Then $V^{(2)}$ is the second Taylor coefficient of the minimum of this numerator over nearby planes. If moreover $|m^{(2)}|\leq C|\vartheta|^2$ near $\vartheta=0$ (so that $V^{(2)}$ and its normal differential vanish on $\Sigma$), then $V^{(3)}$ coincides with the corresponding third Taylor coefficient on fixed-base slices.
+ \end{proposition}
+ \begin{proof}
+  The second coefficient of the minimum does not depend on the transverse slice, since the Hessian of $u_0$ and the differential of the first variation factor through the normal bundle of $\cal Z$; normalizing by the area changes the coefficient by the factor $q$ because the first variation vanishes. Two choices of slices differ, at the minimizing planes, by a change of base point of order $s$ and by a change of the normal coordinates of order $s^2$; the latter affects the cubic coefficient by $O(s^4)$, and the former by the differential of $m^{(2)}$ along the flat flags. The bound kills its tilt differential, and its angular differential vanishes because $m^{(2)}$ is identically zero on $\Sigma$. The order-$s$ change in squared frame area multiplies $m^{(2)}/2$ in the cubic coefficient, so its contribution also vanishes.
+ \end{proof}
+
+ \section{The second variation}\label{sec:quadratic}
+
+ \subsection{Parity}
+ For a flat torus $T_b$, split a symmetric tensor $h$ into its even and odd parts $h^\pm=\h(h\pm r_b^*h)$. Under $r_b$, a constant-axis field $K_w$ is mapped to $K_{2\lr{w,b}b-w}$: writing $w=\lr{w,b}b+w^\perp$, its tangential part $\lr{w,b}K_b$ along $T_b$ is even and its normal part $K_{w^\perp}$ is odd. Fields with variable axis $p_1\pm p_2$ are odd. Consequently the odd parts of $a$ and $b'$ are $b_x\hat a_b$ and $b_y\hat b_b$, where $\hat a_b,\hat b_b$ are obtained from $a,b'$ by replacing the constant axes $e_x$, $e_y$ by $b$, and the even parts of $a,b'$ annihilate every vector tangent to $T_b$. At a generic flat plane, let $Q_b(h)$ denote the reduced quadratic coefficient for the affine family $g_t+sh$. Reflection invariance makes its even--odd polarization zero. If $h$ is even and its tangential restriction is parallel, the torus stays flat and totally geodesic, and its plane is stationary by reflection. Thus $Q_b(h)=0$. For a family with second metric coefficient $h_2$, the reduced coefficient is $Q_b(h_1)+\Lop_b(h_2)$. Since $\cal H_0$ and the restriction of $g_t$ to the fibers are reflection invariant, the same parity holds for the term $g_t(\Phi_1\cdot,\Phi_1\cdot)$ in \eqref{eq:h2}.
+
+ \subsection{The coefficients of \texorpdfstring{$A^2$, $B^2$ and $AB$}{A2, B2 and AB}}
+ We first consider the parameters $(A, B, 0, 0)$.
+
+ \begin{proposition}\label{prop:profiles}
+  There are smooth functions $F_{aa},F_{bb},F_{ab}$ of $(\log t,\delta)$, $2\pi$-periodic and even in $\delta$, such that the following holds. For $c=d=0$ and $f_{aa}=f_{bb}=f_{ab}=0$, at every generic flat plane $\sigma(p,b,\delta)$,
+  \begin{equation}\label{eq:F}
+   V^{(2)}=A^2b_x^2F_{aa}(t,\delta)+B^2b_y^2F_{bb}(t,\delta)+2ABb_xb_yF_{ab}(t,\delta).
+  \end{equation}
+ \end{proposition}
+ \begin{proof}
+  By the parity discussion, only the odd parts $Ab_x\hat a_b+Bb_y\hat b_b$ contribute, which gives the quadratic form \eqref{eq:F}. Rotations about $b$ preserve $\hat a_b,\hat b_b$, so the coefficients depend only on $\delta=\phi_2-\phi_1$ and not on $b$. A rotation taking $b$ to $-b$ reverses the angular orientation and changes the sign of both normalized tensors, so the coefficients are even in $\delta$. Smoothness through $\delta\in\{0,\pi\}$ follows from the smoothness of the minimum on the transverse slices (Proposition \ref{prop:moving-minimum}).
+ \end{proof}
+
+ \begin{lemma}\label{lem:exact2}
+  At $t=1$, with $\zeta=\sin^2\delta$,
+  \begin{align}
+   \begin{split}
+    F_{aa}(1,\delta)={}&\frac{1}{25600(\zeta+3)^3(\zeta+15)}\big(9\zeta^5-14380\zeta^4-274890\zeta^3\\
+    &-2063736\zeta^2+18552897\zeta-2808540\big),
+   \end{split}\label{eq:fa}\\
+   \begin{split}
+    F_{bb}(1,\delta)={}&\frac{1}{2304(\zeta+3)^3(\zeta+15)}\big(-225\zeta^6+4863\zeta^5-173431\zeta^4-1822014\zeta^3\\
+    &-5546259\zeta^2+1674567\zeta+1979235\big),
+   \end{split}\label{eq:fb}
+  \end{align}
+  and their angular means are
+  \begin{equation}\label{eq:means}
+   \avg F_{aa}(1)=\frac{10658\sqrt{15}-29183}{51200}>0,\qquad \avg F_{bb}(1)=\frac{783752\sqrt{15}-3025967}{18432}>0 .
+  \end{equation}
+ \end{lemma}
+ \begin{proof}
+  The rational functions are computed in Appendix \ref{app:certificate} at $b=e_z$, $p_1=e_x$, $p_2=(\cos\delta,\sin\delta,0)$, with the constant axes of $a,b'$ replaced by $e_z$. The means are computed in Section \ref{ssec:outputs} from the partial fraction expansions of \eqref{eq:fa} and \eqref{eq:fb} and the identity $\frac1{2\pi}\int_0^{2\pi}\frac{d\delta}{a_0+\sin^2\delta}=\frac{1}{\sqrt{a_0(a_0+1)}}$, $a_0>0$. Positivity follows from $15\cdot10658^2=1703894460>851647489=29183^2$ and $15\cdot783752^2=9214007962560>9156476285089=3025967^2$; numerically, $\avg F_{aa}(1)\approx0.2362$ and $\avg F_{bb}(1)\approx0.5149$.
+ \end{proof}
+
+ \begin{lemma}\label{lem:ab}
+  $\avg F_{ab}(t)=0$ for every $t>0$.
+ \end{lemma}
+ \begin{proof}
+  The antipodal map $(p_1,p_2)\mapsto(-p_1,p_2)$ preserves $P$, hence is an isometry of $g_t$; it commutes with $\pr_1$ up to the antipodal map of the base, and it preserves the constant-axis fields $K_w, J_w$, in particular the frame \eqref{eq:frame}. It changes the sign of $V_{p_1+p_2}=V_{p_1}$ and of $\lr{p_1,p_2}$, and preserves $K_{p_1+p_2}+K_{p_2-p_1}=2K_{p_2}$. Hence $a$ changes sign, and $b'$ is preserved. Since it acts on $T_b$ by $\delta\mapsto\delta+\pi$, we get $F_{ab}(t,\delta+\pi)=-F_{ab}(t,\delta)$, and the mean vanishes.
+ \end{proof}
+
+ For each $t$ let $f_{ij}$, $ij\in\{aa,bb,ab\}$, be the unique even, $2\pi$-periodic, zero-mean solutions of
+ \begin{equation}\label{eq:oneD}
+  -\frac1{2q^2}f_{ij}''=\avg F_{ij}-F_{ij};
+ \end{equation}
+ they exist since the right-hand sides are even and have zero mean. An even smooth periodic function of $\delta$ is a smooth function of $\cos\delta$, and on $T_b$ one has $\cos\delta=\lr{p_1,p_2}$; we thus regard $f_{ij}$ as smooth functions on $M$.
+
+ \begin{proposition}\label{prop:diagonal-law}
+  There is a neighborhood $I$ of $1$ such that for every $t\in I$ the means $\avg F_{aa}(t),\avg F_{bb}(t)$ are positive, and, with the correction functions $f_{aa},f_{bb},f_{ab}$ above and arbitrary $\varphi_{ad},\varphi_{bd},\chi$,
+  \begin{equation}\label{eq:positive2}
+   V^{(2)}=A^2b_x^2\,\avg F_{aa}(t)+B^2b_y^2\,\avg F_{bb}(t)
+  \end{equation}
+  at every flat plane, for the parameters $(A,B,0,0)$.
+ \end{proposition}
+ \begin{proof}
+  Positivity near $t=1$ follows from Lemma \ref{lem:exact2} and continuity. The tensor $k_{2,0}$ vanishes on $\cal H_0$, so it changes $h_2$ by exactly $k_{2,0}$, and $V^{(2)}$ by $\Lop_b(k_{2,0})$. By Lemma \ref{lem:linear} with $w,v\in\{e_x,e_y\}$, this equals
+  \begin{align*}
+   -\frac{1}{2q^2}\big(A^2b_x^2f_{aa}''&+B^2b_y^2f_{bb}''+2ABb_xb_yf_{ab}''\big)\\
+   &=A^2b_x^2(\avg F_{aa}-F_{aa})+B^2b_y^2(\avg F_{bb}-F_{bb})-2ABb_xb_yF_{ab},
+  \end{align*}
+  using \eqref{eq:oneD} and $\avg F_{ab}=0$ (Lemma \ref{lem:ab}). Adding \eqref{eq:F} gives \eqref{eq:positive2}. The other correction functions do not enter for $c=d=0$. The identity extends from generic flat planes to all flat planes by continuity.
+ \end{proof}
+
+ \subsection{A comparison with local rotations}
+ The remaining quadratic terms are not positive; we shall make them vanish to first order along $\Sigma$. For terms involving only $c$ and $d$, we use the following observation, which replaces a correcting equation with an explicit tensor.
+
+ \begin{lemma}\label{lem:gauge}
+  Fix a flat torus $T_b$ and let $h=\sum_iK_{w_i}^\flat\od\ell_i$, where the axes $w_i\perp b$ are constant and each $\ell_i$ restricts to a parallel one-form on $T_b$ and annihilates its normal bundle. For a family with Taylor coefficients $h_1=h$ and $h_2$, the second Taylor coefficient of the fixed-base minimized numerator at a generic plane of $T_b$, denoted $V^{(2)}_{\mathrm{fix}}$, is
+  \begin{equation}\label{eq:gauge}
+   V^{(2)}_{\mathrm{fix}}=\Lop_b(h_2-\mathsf Q_h),\qquad \mathsf Q_h=\frac14\sum_{i,j}g_t(K_{w_i},K_{w_j})\,\ell_i\od\ell_j .
+  \end{equation}
+  For the prescribed families, Proposition \ref{prop:fixed-base} identifies this coefficient with $V^{(2)}$.
+ \end{lemma}
+ \begin{proof}
+  Locally on $T_b$ choose affine functions $f_i$ with $df_i=\ell_i$ along $T_b$, extended constantly in the normal directions, put $L=\sum_if_iw_i$, and let $\Psi_s(p)=\exp\left(\frac s2L(p)\right)\cdot p$. The pullbacks $\Psi_s^*g_t$ are isometric to $g_t$, so their second variations at the generic planes of $T_b$ vanish; indeed, after composing with the constant isometry $\exp(-\frac s2L(p))$ one gets a map fixing $p$ whose differential tends to the identity, and the inverse image of the flat plane under this differential is a nearby competitor of zero curvature for the pullback metric.
+
+  The first Taylor coefficient of $\Psi_s^*g_t$ is the Lie derivative of $g_t$ along $W=\h\sum_if_iK_{w_i}$. Since each $K_{w_i}$ is Killing, $\cal L_{fK}g_t=df\otimes K^\flat+K^\flat\otimes df$, so this coefficient is $h^*=\sum_iK_{w_i}^\flat\od df_i$. It agrees with $h$ along $T_b$ together with the derivatives entering the second variation: for $N$ normal and $X,Y$ tangent, $(\nabla_N(h-h^*))(X,Y)=0$, since in each term one factor is $\ell_i-df_i$, which vanishes along $T_b$, or $K_{w_i}^\flat$, which annihilates tangent vectors.
+
+  In the parallel frame, the fixed-frame second coefficient of $g_s=g+sh+s^2k+O(s^3)$ is obtained from \eqref{eq:curvXY}: the Christoffel symbols of $g$ along $T_b$ vanish on pairs of tangent vectors, so only the products of their first variations contribute, and
+  \begin{equation}\label{eq:parallel2}
+   [s^2]\kappa_{g_s}(X,Y)=\Lop_b(k)+\|\dot\Gamma_h(X,Y)\|^2_{g^{-1}}-\lr{\dot\Gamma_h(X,X),\dot\Gamma_h(Y,Y)}_{g^{-1}},
+  \end{equation}
+  where $\dot\Gamma_h(U,V)=g(\partial_s\nabla^s_UV|_{s=0},\cdot)$, i.e., $2\dot\Gamma_h(U,V)(Z)=(\nabla_Uh)(V,Z)+(\nabla_Vh)(U,Z)-(\nabla_Zh)(U,V)$. For an affine path, the two connection terms yield the fixed-plane coefficient in \cite[\S3, (8)]{cavenaghi-galindo-speranca}. These covectors coincide for $h$ and $h^*$ along $T_b$, and the linearized Codazzi equation shows that the first-order term in the equation for the minimizing plane agrees as well. Hence the second variations of the two families differ by $\Lop_b$ of the difference of their second coefficients.
+
+  It remains to compute the tangential part of the second coefficient of $\Psi_s^*g_t$. Write $E_s=\exp(sL/2)$. Then $d(E_s(p)\cdot p)Z=E_s(p)_*\big(Z+K_{\omega_s(Z)}\big)$ with $\omega_s=E_s^{-1}dE_s$, and since $E_s(p)$ acts isometrically,
+  \[(\Psi_s^*g_t)(Z,Z')=g_t\big(Z+K_{\omega_s(Z)},Z'+K_{\omega_s(Z')}\big),\qquad \omega_s=\frac s2dL+\frac{s^2}8[dL,L]+O(s^3).\]
+  The coefficient of $s^2$ consists of
+  \[\frac14g_t(K_{dL(Z)},K_{dL(Z')})=\sum_{i,j}\frac14g_t(K_{w_i},K_{w_j})\,df_i(Z)\,df_j(Z'),\]
+  which on $TT_b$ is $\mathsf Q_h(Z,Z')$, and of the symmetrization of $\frac14g_t(Z,K_{[dL(Z'),L]})$. Since all brackets $[w_i,w_j]=w_i\times w_j$ are parallel to $b$, the latter equals a constant multiple of $g_t(Z, K_b)$ times functions affine in the flat coordinates; as $K_b$ is parallel, these terms are annihilated by $\Lop_b$.
+ \end{proof}
+
+ \subsection{The terms involving only \texorpdfstring{$c$ and $d$}{c and d}}
+
+ \begin{proposition}\label{prop:cd}
+  Let $t>0$, $c,d\in\bb R$, and take the parameters $(0,0,c,d)$ with arbitrary correction functions and $\chi=0$. Then $V^{(2)}$ vanishes on $\Sigma$ together with its normal differential, at every point of $\Sigma$ including those with $\theta_2-\theta_1\in\{0,\pi\}$. Moreover, near every point of $\Sigma$ with $\sin(\theta_2-\theta_1)\neq0$ one has $|m^{(2)}|\leq C|\vartheta|^2$, with a constant $C$ depending on the point.
+ \end{proposition}
+ \begin{proof}
+  We first consider the coefficient of $c^2$. For $d=0$, along $\Sigma$ the metrics $\widetilde g_s$ have no mixed terms between vectors tangent and normal to $\Sigma$, and their restrictions to $T\Sigma$ have constant coefficients in angular coordinates, since this holds for the prescribed tensors and for the right-hand side of \eqref{eq:schur}. The reflection $r_{e_z}$ preserves the pure $c$ tensors, the base metric and their Schur completion, so its fixed torus $\Sigma$ remains totally geodesic. The constant angular metric makes it flat. By reflection, the curvature is even in the plane graph variables. At a generic phase, the torus plane stays stationary, and its positive plane Hessian persists for small $s$, so the fixed-base minimum is zero. Its quadratic coefficient vanishes on $\Sigma$ by continuity, and its tilt differential vanishes by reflection. The resulting quadratic tilt bound allows Proposition \ref{prop:fixed-base} to identify the cubic coefficient with the zero fixed-base cubic at generic phases. Continuity gives zero at the exceptional phases as well.
+
+  Next we consider the coefficient of $d^2$. On $\Sigma$, $K_{e_x}$ is normal and $V_{e_z}^\flat$ is a parallel tangential covector annihilating the normal bundle. Moreover $h_d(H_{e_z},\cdot)=0$, so $\Phi_{h_d}H_{e_z}=0$ and the term $g_t(\Phi_1\cdot,\Phi_1\cdot)$ of \eqref{eq:h2} vanishes on $T\Sigma$. Lemma \ref{lem:gauge} with $\mathsf Q_{h_d}=\frac14|K_{e_x}|^2_{g_t}(V_{e_z}^\flat)^2$, which is the second term of $k_{2,1}$ divided by $d^2$, gives $V^{(2)}=0$ on $\Sigma$. The reflection $r_{e_z}$ changes the sign of $h_d$ and preserves its quadratic correction, so the $d^2$ coefficient is even in $\vartheta$ and its normal differential vanishes.
+
+  Finally, we consider the coefficient of $cd$. Put $z^\perp=e_z-b_zb$ and $x^\perp=e_x-b_xb$. Since $K_{e_z}=b_zK_b+K_{z^\perp}$ and $K_{e_x}=b_xK_b+K_{x^\perp}$, with $K_b$ even and $K_{z^\perp},K_{x^\perp},V_{z^\perp}$ odd, the odd parts are $h_c^-=2b_zK_{z^\perp}^\flat\od K_b^\flat$ and $h_d^-=b_zK_{x^\perp}^\flat\od V_b^\flat+b_xK_b^\flat\od V_{z^\perp}^\flat$. In a generic phase, the positive-plane Hessian makes the reduced coefficient smooth in the tensor amplitudes. Expanding the axes in a fixed Euclidean basis and polarizing, each contribution from the last summand carries a component of $b_xz^\perp$. This factor and its first tilt derivative vanish at $b=e_z$. To the remaining part we apply Lemma \ref{lem:gauge} with $\ell_c=2b_zK_b^\flat$ and $\ell_d=b_zV_b^\flat$; the $cd$ part of $\mathsf Q_h$ is $\frac14\cdot2\,g_t(K_{z^\perp},K_{x^\perp})\,\ell_c\od\ell_d=b_z^2g_t(K_{z^\perp},K_{x^\perp})K_b^\flat\od V_b^\flat$. Since $g_t(K_b,K_{w^\perp})=0$ along $T_b$,
+  \[g_t(K_{e_z},K_{e_x})=g_t(K_{z^\perp},K_{x^\perp})+b_zb_x|K_b|^2_{g_t},\qquad |K_b|^2_{g_t}=\frac1q,\]
+  and the restriction of the last term of $k_{2,1}$ to $T_b$, divided by $cd$, is $b_z^2g_t(K_{e_z},K_{e_x})K_b^\flat\od V_b^\flat$; it differs from the $cd$ part of $\mathsf Q_h$ by the parallel tensor $\frac{b_z^3b_x}{q}K_b^\flat\od V_b^\flat$, which is annihilated by $\Lop_b$. For the Schur term in \eqref{eq:h2}, evaluate the mixed covectors at $H_b$. The even covectors vanish on the normal vertical line and are constant on the tangential vertical line by \eqref{eq:torusg}, so their pairing gives a parallel tangential tensor. Even--odd pairings vanish by reflection. In the principal odd $d$ term, both $K_{x^\perp}^\flat$ and $V_b^\flat$ annihilate $H_b$, so only the term containing $b_xz^\perp$ can contribute. Its angular derivatives retain this factor. Thus the $cd$ coefficient and its first tilt differential vanish at generic phases. The moving minimum and its tilt differential are smooth in phase by Proposition \ref{prop:moving-minimum}, so both identities extend to the diagonal and antidiagonal by density.
+
+  The quadratic bound follows from the vanishing of the value and of the normal differential of the smooth function $m^{(2)}$, by Taylor's theorem in $\vartheta$.
+ \end{proof}
+
+ \subsection{The mixed terms and the choice of the Cheeger parameter}\label{ssec:mixed}
+ We use the symmetric bilinear form associated to each quadratic coefficient, so the polarized $Ad$ and $Bd$ coefficients multiply $2Ad$ and $2Bd$, respectively.
+ On $\Sigma$ one has $b_x=b_y=0$, so the terms involving only $A$ and $B$ vanish there. The even parts of $a,b'$ annihilate tangent vectors. Their cross terms with the even $c,d$ tensors vanish both in $Q_b$ (by polarization of the parallel tangential restrictions) and in the Schur pairing at $H_b$. Even--odd cross terms vanish by reflection. In the odd $Ac,Bc$ terms the $c$ tensor is linear in $z^\perp=O(\sqrt\rho)$ and the $a,b'$ tensors carry $b_x,b_y$, respectively. Thus the polarized $Ac,Bc$ coefficients have zero value and zero first tilt differential on $\Sigma$, first at generic phases and then by smoothness at all phases. The $Ad, Bd$ terms can have a first tilt derivative, which we correct.
+
+ Let $\Pi_A(\nu,\theta)$ and $\Pi_B(\nu,\theta)$ denote the derivatives at $\vartheta=0$, in the direction $\nu\in\bb R^2$ of $\vartheta$, of the polarized $Ad$ and $Bd$ coefficients of $V^{(2)}$ at the point $\theta$ of $\Sigma$, before the corrections $\varphi_{ad},\varphi_{bd}$. The principal odd part of $h_d$ along $\Sigma$ is $K_{e_x}^\flat\od V_{e_z}^\flat$, and the odd parts of $a,b'$ carry the factors $b_x,b_y$; accordingly the $Ad$ normal derivative vanishes in the $\vartheta_2$ direction and the $Bd$ normal derivative in the $\vartheta_1$ direction, so that $\Pi_A(\nu,\theta)=\nu_1G_{ad}(\theta)$ and $\Pi_B(\nu,\theta)=\nu_2G_{bd}(\theta)$ for smooth functions $G_{ad},G_{bd}$ on $\Sigma$.
+
+ \begin{lemma}\label{lem:halfturn}
+  $G_{ad}$ and $G_{bd}$ have zero mean on $\Sigma$.
+ \end{lemma}
+ \begin{proof}
+  The rotation by $\pi$ about $e_z$ maps $\Sigma$ to itself by $(\theta_1,\theta_2)\mapsto(\theta_1+\pi,\theta_2+\pi)$. It preserves the normalized odd tensors $\hat a_{e_z},\hat b_{e_z}$, whose variable-axis fields are equivariant, and changes the sign of the principal odd $d$ tensor $K_{e_x}^\flat\od V_{e_z}^\flat$, whose in-plane axis $e_x$ changes sign. Since the second variation and the condition \eqref{eq:schur} are equivariant, $G(\theta_1+\pi,\theta_2+\pi)=-G(\theta_1,\theta_2)$ for $G=G_{ad},G_{bd}$, and the means vanish.
+ \end{proof}
+
+ We now choose $t=t_N=1+\sqrt2/N$ with $N$ a positive integer. Then
+ \[\alpha=\frac t{1+t}=\frac{2N^2-2+N\sqrt2}{4N^2-2}\]
+ is a quadratic irrational, whose conjugate $\alpha'$ is obtained by replacing $\sqrt2$ with $-\sqrt2$; one computes $\alpha+\alpha'=\frac{2(N^2-1)}{2N^2-1}$ and $\alpha\alpha'=\frac{N^2-2}{2(2N^2-1)}$. For $n=(n_1,n_2)\in\bb Z^2\setminus\{0\}$, the number
+ \[2(2N^2-1)(n_1+\alpha n_2)(n_1+\alpha'n_2)=2(2N^2-1)n_1^2+4(N^2-1)n_1n_2+(N^2-2)n_2^2\]
+ is an integer, and it is nonzero because $\alpha,\alpha'$ are irrational. Since $|\alpha'|<1$, we get $|n_1+\alpha n_2|\geq\big(2(2N^2-1)(1+|n_1|+|n_2|)\big)^{-1}$, i.e.,
+ \begin{equation}\label{eq:diophantine}
+  |(1+t)n_1+tn_2|\geq\frac{C_N}{1+|n_1|+|n_2|},\qquad C_N=\frac{1+t}{2(2N^2-1)}.
+ \end{equation}
+
+ \begin{lemma}\label{lem:fourier}
+  Let $t=t_N$ and let $\mathscr D=\mathscr D_t$ be the operator of Lemma \ref{lem:linear} for $b=e_z$. For every smooth zero-mean function $G$ on $\Sigma$, the equation $\mathscr D\varphi=G$ has a unique smooth zero-mean solution. Moreover, there is a linear extension operator $\mathscr E$ from smooth functions on $\Sigma$ to smooth functions on $M$ with $(\mathscr E\varphi)|_\Sigma=\varphi$ and vanishing derivatives in the two normal (latitude) directions along $\Sigma$.
+ \end{lemma}
+ \begin{proof}
+  On $\Sigma$, $H_{e_z}=2(1+t)\partial_{\theta_1}+2t\partial_{\theta_2}$, so the eigenvalue of $\mathscr D=-\frac1{8q^2}H_{e_z}^2$ on $e^{i(n_1\theta_1+n_2\theta_2)}$ is
+  \[\lambda_n=\frac{4\big((1+t)n_1+tn_2\big)^2}{8q^2}=\frac{\big((1+t)n_1+tn_2\big)^2}{2q^2},\]
+  which is positive for $n\ne0$, and by \eqref{eq:diophantine} $\lambda_n^{-1}\le 2q^2C_N^{-2}(1+|n_1|+|n_2|)^2$. Dividing the rapidly decreasing Fourier coefficients of $G$ by $\lambda_n$ therefore gives rapidly decreasing coefficients, hence the unique smooth zero-mean solution. For the extension write $\xi_j=p_{j,x}+ip_{j,y}$, choose a smooth $\chi_0\co[0,1]\to[0,1]$ vanishing near $0$ and equal to $1$ near $1$, and put $(\mathscr E\varphi)(p)=\chi_0(|\xi_1|^2)\chi_0(|\xi_2|^2)\varphi(\xi_1/|\xi_1|,\xi_2/|\xi_2|)$, extended by zero where some $\xi_j$ vanishes. Near $\Sigma$ both cutoffs equal $1$, and the arguments of $\varphi$ are constant along meridians, which gives the stated properties.
+ \end{proof}
+
+ \begin{proposition}\label{prop:mixed}
+  Let $t=t_N$ and let $f_{aa},f_{bb},f_{ab}$ be as in Proposition \ref{prop:diagonal-law}. With $\varphi_{ad}=\mathscr E\varphi_A$ and $\varphi_{bd}=\mathscr E\varphi_B$, where $\mathscr D\varphi_A=-G_{ad}$ and $\mathscr D\varphi_B=-G_{bd}$, the normal derivatives $\Pi_A,\Pi_B$ of the corrected family vanish identically. Consequently, for all $c,d$ and $\chi=0$, the second variation $V^{(2)}$ for the parameters $(1,1,c,d)$ vanishes on $\Sigma$ together with its normal differential.
+ \end{proposition}
+ \begin{proof}
+  By Lemma \ref{lem:linear} with $w=e_x$, $v=e_z$, the tensor $2Ad\,\varphi V_{e_x}^\flat\od V_{e_z}^\flat$ contributes $b_xb_z\mathscr D_t\varphi$ to the polarized $Ad$ coefficient. Its value on $\Sigma$ is zero, since $b_x=0$ there, and its derivative in the direction $\nu$ of $\vartheta$ is $\nu_1\mathscr D(\varphi|_\Sigma)$, since $\partial_\nu b_x=\nu_1$, $b_z=1$ on $\Sigma$, and the normal derivatives of $\mathscr E\varphi$ vanish along $\Sigma$. Hence the corrections shift $\Pi_A$ by $\nu_1\mathscr D\varphi_A$ and $\Pi_B$ by $\nu_2\mathscr D\varphi_B$, which cancels $\nu_1G_{ad}$ and $\nu_2G_{bd}$. Combining with the terms involving only $A$ and $B$, the $Ac$ and $Bc$ terms and Proposition \ref{prop:cd} give the last assertion.
+ \end{proof}
+
+ \subsection{A lower bound for the second variation}
+ \begin{proposition}\label{prop:coercive}
+  Let $t=t_N\in I$ and let the correction functions be as in Proposition \ref{prop:mixed}, with $\chi=0$. There are $\beta>0$ and $\varepsilon>0$ such that for $|c|,|d|<\varepsilon$ the second derivative $m^{(2)}$ for the parameters $(1,1,c,d)$ satisfies
+  \[m^{(2)}(p,b,\delta)\geq \frac \beta2\left(b_x^2+b_y^2\right)\]
+  at every $(p,b,\delta)$ with $\lr{b,e_z}\geq0$.
+ \end{proposition}
+ \begin{proof}
+  For the parameters $(1,1,0,0)$, Proposition \ref{prop:diagonal-law} gives $m^{(2)}=2qV^{(2)}\geq\beta\rho$ with $\beta=2q\min(\avg F_{aa},\avg F_{bb})$. The derivative $m^{(2)}$ is a quadratic form in the parameters; write
+  \[m^{(2)}(1,1,c,d)-m^{(2)}(1,1,0,0)=2c\,P_c+2d\,P_d+c^2P_{cc}+2cd\,P_{cd}+d^2P_{dd},\]
+  where $P_c,P_d$ collect the polarized terms with the parameter $A$ or $B$, and $P_{cc},P_{cd},P_{dd}$ the terms involving only $c$ and $d$. By Propositions \ref{prop:cd} and \ref{prop:mixed} and the smoothness of $m^{(2)}$, each of these finitely many smooth functions vanishes on $\Sigma$ together with its normal differential, hence is bounded in absolute value by a constant times $\rho=b_x^2+b_y^2$ on the northern hemisphere $\lr{b,e_z}\geq0$. Thus $|m^{(2)}(1,1,c,d)-m^{(2)}(1,1,0,0)|\leq C(|c|+|d|)\rho$ for $|c|,|d|\le1$, and the claim follows with $\varepsilon=\min(1,\beta/(4C))$.
+ \end{proof}
+
+ \section{The third variation and the proof of Theorem \ref{thm:main}}\label{sec:cubic}
+
+ \subsection{The torus mean}
+ Fix the correction functions $f_{aa},f_{bb},f_{ab},\varphi_{ad},\varphi_{bd}$, with $\chi=0$. The prescribed tensors are homogeneous of degree one and two in the parameters, and the Taylor coefficients of $\widetilde g_s$ through order three inherit this homogeneity by \eqref{eq:h1}--\eqref{eq:h3}. Use the four independent amplitudes $x$ near zero to parametrize the Schur-completed metrics with first and second prescribed tensors homogeneous of the indicated degrees. Along $x=s(A, B,c,d)$ this gives the chosen family near zero. The positive slice Hessian gives a single smooth minimum in $x$, including at the exceptional phases. Its cubic coefficient on each ray is one sixth of the third differential applied to three copies of its direction. Thus $V^{(3)}$ on $\Sigma$ is a homogeneous cubic polynomial in $(A,B,c,d)$ with smooth coefficients. Define
+ \[\mathcal P_t(A,B,c,d)=\frac1{(2\pi)^2}\int_{\Sigma}V^{(3)}\,d\theta_1d\theta_2 .\]
+ The coefficient of $cd^2$ of $\mathcal P_t(1,1,c,d)$ equals that of $\mathcal P_t(0,0,c,d)$, since a monomial $A^iB^jc^kd^l$ of degree three with $(k,l)=(1,2)$ has $i=j=0$. The polynomial $\mathcal P_t(0,0,c,d)$ does not involve the Diophantine corrections, which are multiplied by $A$ or $B$, and it is defined and continuous for every $t>0$.
+
+ \begin{lemma}\label{lem:exact3}
+  For the pure $c,d$ family at $t=1$ one has $\mathcal P_1(0,0,c,d)=cd^2/144$.
+ \end{lemma}
+ \begin{proof}
+  Replace the axis $e_x$ in the $d$ terms by an arbitrary $w\in e_z^\perp$. The reflection $r_{e_z}$ fixes $\Sigma$ pointwise, maps the family with parameters $(c,d)$ to the family with $(c,-d)$, and preserves the torus planes; hence $V^{(3)}$ is even in $d$ on $\Sigma$. The pure $c^3$ coefficient vanishes by the first part of the proof of Proposition \ref{prop:cd}. Thus at each equatorial point $p$ we have $V^{(3)}=cd^2\,\mathsf q_p(w)$ for a quadratic form in $w$. Write $\mathsf q_\delta$ for this form at $p_1=e_x$, $p_2=(\cos\delta,\sin\delta,0)$, with $\delta=\theta_2-\theta_1$. At these points, the exact computation of Appendix \ref{app:certificate} gives $\mathsf q_\delta(e_x)=\mathsf q_\delta(e_y)=1/144$ for all generic $\delta$; Proposition \ref{prop:cd} gives the quadratic tilt bound required by Proposition \ref{prop:fixed-base} for this pure family. Simultaneous rotation of the two points about $e_z$ by an angle $\theta_1$ changes the axis by the inverse rotation, so the average over $\theta_1$ is the mean of $\mathsf q_\delta$ over the unit circle of $e_z^\perp$, namely $\h(\mathsf q_\delta(e_x)+\mathsf q_\delta(e_y))=1/144$; averaging over $\delta$ gives the claim, with the exceptional angles forming a null set.
+ \end{proof}
+
+ \begin{proposition}\label{prop:choice}
+  For every neighborhood $U$ of $1$ there is $N$ with $t_N\in U$ such that for any correction functions with $\chi=0$ and every $\varepsilon>0$ there are $c,d$ with $|c|,|d|<\varepsilon$ and $\mathcal P_{t_N}(1,1,c,d)\neq0$.
+ \end{proposition}
+ \begin{proof}
+  By Lemma \ref{lem:exact3} and continuity, the coefficient of $cd^2$ in $\mathcal P_t(0,0,c,d)$ is positive for $t$ near $1$, and $t_N\to1$. For such $t_N$, the cubic polynomial $(c,d)\mapsto\mathcal P_{t_N}(1,1,c,d)$ has a nonzero coefficient, hence it does not vanish identically on any open set.
+ \end{proof}
+
+ \subsection{The cubic correction}
+ \begin{proposition}\label{prop:cubic-correction}
+  Let $t=t_N$, fix the parameters and correction functions with $\chi=0$, and let $\mu=\mathcal P_t$ be the torus mean of $V^{(3)}$. There is a smooth function $\chi$ on $M$ such that, after replacing the last correction function by $\chi$, one has $m^{(3)}=6q\mu$ at every $(p,e_z,\delta)$, including those with $\theta_2-\theta_1\in\{0,\pi\}$. This replacement does not change $m^{(2)}$ near the planes of $\Sigma$.
+ \end{proposition}
+ \begin{proof}
+  The function $\mu-V^{(3)}|_\Sigma$ is smooth with zero mean. Let $\chi=\mathscr E\varphi$, where $\mathscr D\varphi=\mu-V^{(3)}|_\Sigma$ (Lemma \ref{lem:fourier}). The tensor $k_3=\chi(V_{e_z}^\flat)^2$ vanishes on $\cal H_0$, so it leaves the first two Taylor coefficients unchanged and changes the third one by exactly $k_3$. To compare the minimized values on the same transverse slice, introduce an independent parameter $u$ multiplying $k_3$ in place of $s^3$ and write $M(s,u)$ for the smooth sectional minimum. Then $M(s,s^3)-M(s,0)=s^3\partial_uM(0,0)+O(s^4)$. At the central plane, the slice derivative vanishes by stationarity, so $\partial_uM(0,0)$ equals the first metric variation evaluated on that plane. The curvature there is zero, and the squared frame area is $1/q$, giving $\partial_uM(0,0)=q\Lop_{e_z}(k_3)$ throughout $\Sigma$, including the exceptional phases. By \eqref{eq:operator} with $w=v=b=e_z$, the change in $V^{(3)}$ is $\Lop_{e_z}(k_3)=\mathscr D\varphi$. Hence $V^{(3)}=\mu$, i.e., $m^{(3)}=6q\mu$, on $\Sigma$. In \cite{brendle-hung} the corresponding step uses the conformal correction $6\chi g$, whose effect on $\Sigma$ is given by the Laplacian of $\Sigma$. Here a conformal change by a function which is not constant along the fibers would violate \eqref{eq:schur}; the correction has to be made through covectors vanishing on $\cal H_0$, which produces the degenerate operator $\mathscr D$ and is the reason for the Diophantine choice of $t$.
+ \end{proof}
+
+ \subsection{Proof of Theorem \ref{thm:main}}
+ Let $I$ be as in Proposition \ref{prop:diagonal-law} and choose $N$ by Proposition \ref{prop:choice} with $t=t_N\in I$. Take the parameters $(1,1,c,d)$, the correction functions $f_{aa},f_{bb},f_{ab}$ of Proposition \ref{prop:diagonal-law} and $\varphi_{ad},\varphi_{bd}$ of Proposition \ref{prop:mixed}. Let $\beta,\varepsilon$ be as in Proposition \ref{prop:coercive}, and choose $|c|,|d|<\varepsilon$ with $\mu=\mathcal P_t(1,1,c,d)\neq0$ (Proposition \ref{prop:choice}). Finally choose $\chi$ by Proposition \ref{prop:cubic-correction}.
+
+ By Propositions \ref{prop:coercive} and \ref{prop:cubic-correction}, $m^{(2)}\geq\frac\beta2\rho\geq0$ at every $(p,b,\delta)$ with $\lr{b,e_z}\ge0$. Fix such $(p,b,\delta)$. If $b\neq e_z$, then $\rho>0$, so $m^{(2)}>0$ there and, by continuity, at all $(p',b',\delta')$ nearby. If $b=e_z$, then all $(p',b',\delta')$ nearby have $\lr{b',e_z}>0$, hence $m^{(2)}\geq0$ there. Moreover, if $m^{(2)}(p,b,\delta)=0$ with $\lr{b,e_z}\geq0$, then $\rho=0$, so $b=e_z$ and $m^{(3)}=6q\mu$. Corollary \ref{cor:sign} gives metrics $\widetilde g_s$ of positive sectional curvature and base metrics $\check g_s$ for which $\pr_1$ is a Riemannian submersion. Since the fibers and the base of $\pr_1$ are two-dimensional, Conjecture \ref{conj:PW} fails. \hfill$\Box$
+
+
+ \appendix
+ \section{The exact computations}\label{app:certificate}
+ We describe the computations behind Lemmas \ref{lem:exact2} and \ref{lem:exact3}. They consist of finitely many operations in the field $\bb Q(\tau)$ of rational functions: Taylor expansion of the metric to second order at a point, the Taylor expansion in $s$ of the condition \eqref{eq:schur}, the coordinate formula \eqref{eq:curv}, and the elimination of the plane variables in \eqref{eq:reduce}. Every step is explicit and can be carried out with any computer algebra system; the ancillary script \texttt{pw\_exact\_certificate.py} performs it with exact arithmetic in about half a minute, and the same identities are also verified in the formalization (Appendix \ref{app:formal}). To allow spot checks by hand, we record intermediate values in Section \ref{ssec:spot}.
+
+ \subsection{Metric jets}
+ Put $t=1$ and $\tau=\tan(\delta/2)$, and work over $\bb Q(\tau)$ with $c_\delta=(1-\tau^2)/(1+\tau^2)$, $s_\delta=2\tau/(1+\tau^2)$. Let $p_1^0=(1,0,0)$, $p_2^0=(c_\delta,s_\delta,0)$, $a_i=e_z\times p_i^0$, and use the coordinates
+ \[p_i=\frac{p_i^0+u_ia_i+v_ie_z}{\sqrt{1+u_i^2+v_i^2}},\qquad (y^0,y^1,y^2,y^3)=(u_1,v_1,u_2,v_2).\]
+ All spatial jets are taken in $\bb Q(\tau)[y^0,\dots,y^3]/(y)^3$. With $\varrho_i=(1+u_i^2+v_i^2)^{-1/2}$ and $\mathsf m_i=p_i^0+u_ia_i+v_ie_z$ the coordinate vectors are $\partial_{u_i}p_i=\varrho_ia_i-\varrho_i^3u_i\mathsf m_i$ and $\partial_{v_i}p_i=\varrho_ie_z-\varrho_i^3v_i\mathsf m_i$; they are differentiated before truncation, so that the second jets of the metric are correctly retained. Let $\mathsf E_i$ be the $3\times2$ matrix of these columns. The matrices in \eqref{eq:g} are $\g=\rm{diag}(\mathsf E_1^T\mathsf E_1,\mathsf E_2^T\mathsf E_2)$ and $P=(p_1\times\mathsf E_1\mid p_2\times\mathsf E_2)$, columnwise. For an axis $w$, constant or variable,
+ \[\zeta(w)=\begin{pmatrix}\mathsf E_1^T(w\times p_1)\\\mathsf E_2^T(w\times p_2)\end{pmatrix},\quad K_w^\flat=g_t\g^{-1}\zeta(w),\quad J_w^\flat=g_t\g^{-1}\rm{diag}(1,1,-1,-1)\zeta(w),\]
+ and $V_w^\flat=\h(K_w^\flat-J_w^\flat)$; here $\zeta(w)$ is the column of $\g$-inner products of $K_w$ with the coordinate vectors.
+
+ For the quadratic identities, take $k_1=a$ or $k_1=b'$ with the constant axis replaced by $e_z$, $k_2=0$ and $c=0$. For the cubic identities take $k_1=h_c+h_d$ and $k_2=k_{2,1}$ with $c=d=1$, and $w=e_x$ or $e_y$ in place of $e_x$ in the $d$ terms. In all cases, $k_3=0$. In the coordinates $y$, let $\mathsf B_i$ be the $2\times2$ matrix of the mixed terms of the coefficient of $s^i$ (rows $y^0,y^1$, columns $y^2,y^3$) and $\mathsf C_i$ the matrix of its restriction to the fibers; here $\mathsf B_0\ne0$. Put $T_0=\mathsf C_0^{-1}$ and $T_r=-T_0\sum_{j=1}^r\mathsf C_jT_{r-j}$, so that $\sum_rs^rT_r=(\sum_rs^r\mathsf C_r)^{-1}$. By \eqref{eq:schur}, the matrix of the part of $\widetilde g_s$ along the first factor has the coefficients $[s^r]\mathsf A_s=[s^r]\check g_s+\sum_{i+j+k=r}\mathsf B_iT_j\mathsf B_k^T$. If $g_r$ denotes the resulting metric coefficient, the inverse coefficients are $I_0=g_0^{-1}$, $I_r=-I_0\sum_{j=1}^rg_jI_{r-j}$; only their zero spatial jet is needed.
+
+ \subsection{Curvature and reduction}
+ The components $R_{ij\,kl}$ are computed from \eqref{eq:curv}, with coefficients in $s$ obtained by convolution. The flat plane has basis $(\partial_0,\partial_2)$, and a nearby plane at the same base point is the span of $\partial_0+w_1\partial_1+w_2\partial_3$ and $\partial_2+w_3\partial_1+w_4\partial_3$, with bivector
+ \begin{equation}\label{eq:wedge}
+  W(w)=e_{02}+w_1e_{12}+w_2e_{32}+w_3e_{01}+w_4e_{03}+(w_1w_4-w_2w_3)e_{13}.
+ \end{equation}
+ Let $\cal I=(12,32,01,03)$ and $R_r=[s^r]R$. Expanding $R_0(W(w),W(w))$ to second order in $w$, the matrix of the background quadratic form is $\mathsf M_{ab}=R_0(\cal I_a,\cal I_b)$, to which one adds $R_0(02,13)$ at the entries $(1,4),(4,1)$ and subtracts it at $(2,3),(3,2)$, the contribution of the last term of \eqref{eq:wedge}. The first-order linear term is $\ell_a=2R_1(02,\cal I_a)$; the script checks $R_1(02,02)=0$. At generic points $\mathsf M$ is invertible, and minimizing $s^2R_2(02,02)+s\,\ell\cdot w+w^T\mathsf Mw$ gives the optimizing displacement $sw_*+O(s^2)$ with $w_*=-\mathsf M^{-1}\ell/2$ and the value $s^2(R_2(02,02)-\frac14\ell^T\mathsf M^{-1}\ell)$; the resulting expressions for the second and third coefficients are those of \cite[Lemma 2.1]{brendle-hung}. Since the bivector of the frame \eqref{eq:frame} is $X\wedge Y=2e_{02}$, numerators in that frame are four times those in the coordinate frame, and
+ \begin{equation}\label{eq:reduce}
+  V^{(2)}=4R_2(02,02)-\ell^T\mathsf M^{-1}\ell,\qquad V^{(3)}=4[s^3]\sum_{i,j=0}^2s^{i+j}R_s(W_i,W_j),
+ \end{equation}
+ where $W(sw_*)=W_0+sW_1+s^2W_2$; the second-order displacement does not contribute, since the first-order displacement is stationary for the quadratic expression.
+
+ \subsection{Outputs and the angular means}\label{ssec:outputs}
+ Substitution in \eqref{eq:reduce} for the first-order tensors $a$ and $b'$ gives \eqref{eq:fa} and \eqref{eq:fb} with $\zeta=4\tau^2/(1+\tau^2)^2=\sin^2\delta$. The two pure $c,d$ computations give $V^{(2)}=0$ and $V^{(3)}=1/144$ for both $w=e_x$ and $w=e_y$. All comparisons are exact equalities of rational functions. For the integration in Lemma \ref{lem:exact2}, the partial fraction expansions are
+ \begin{align*}
+  F_{aa}={}&\frac{9\zeta}{25600}-\frac{3649}{6400}+\frac{15987}{1280(\zeta+15)}-\frac{30723}{3200(\zeta+3)}\\
+  &+\frac{645183}{6400(\zeta+3)^2}-\frac{92169}{400(\zeta+3)^3},\\
+  F_{bb}={}&-\frac{25\zeta^2}{256}+\frac{3421\zeta}{768}-\frac{383293}{2304}+\frac{489845}{192(\zeta+15)}\\
+  &-\frac{231}{8(\zeta+3)}+\frac{4851}{16(\zeta+3)^2}-\frac{693}{(\zeta+3)^3}.
+ \end{align*}
+ Denote by $\lr{f}=\frac1{2\pi}\int_0^{2\pi}f\,d\delta$ the angular mean. Then $\lr{\zeta}=\frac12$, $\lr{\zeta^2}=\frac38$, and, differentiating $\lr{(\zeta+a_0)^{-1}}=(a_0(a_0+1))^{-1/2}$ with respect to $a_0$, $\lr{(\zeta+a_0)^{-j}}=\frac{(-1)^{j-1}}{(j-1)!}\left(\frac d{da_0}\right)^{j-1}(a_0(a_0+1))^{-1/2}$. Explicitly,
+ \begin{gather*}
+  \lr{(\zeta+3)^{-1}}=\frac{\sqrt3}6,\qquad\lr{(\zeta+3)^{-2}}=\frac{7\sqrt3}{144},\\
+  \lr{(\zeta+3)^{-3}}=\frac{11\sqrt3}{768},\qquad\lr{(\zeta+15)^{-1}}=\frac{\sqrt{15}}{60}.
+ \end{gather*}
+ Substituting, the contributions of the powers of $(\zeta+3)^{-1}$ cancel in both cases:
+ \begin{gather*}
+  -\frac{30723}{3200}\cdot\frac{\sqrt3}6+\frac{645183}{6400}\cdot\frac{7\sqrt3}{144}-\frac{92169}{400}\cdot\frac{11\sqrt3}{768}=0,\\
+  -\frac{231}{8}\cdot\frac{\sqrt3}6+\frac{4851}{16}\cdot\frac{7\sqrt3}{144}-693\cdot\frac{11\sqrt3}{768}=0,
+ \end{gather*}
+ while the remaining terms give
+ \begin{align*}
+  \avg F_{aa}(1)&=\frac{9}{51200}-\frac{3649}{6400}+\frac{15987}{1280}\cdot\frac{\sqrt{15}}{60}=-\frac{29183}{51200}+\frac{5329\sqrt{15}}{25600},\\
+  \avg F_{bb}(1)&=-\frac{75}{2048}+\frac{3421}{1536}-\frac{383293}{2304}+\frac{489845}{192}\cdot\frac{\sqrt{15}}{60}=-\frac{3025967}{18432}+\frac{97969\sqrt{15}}{2304},
+ \end{align*}
+ which is \eqref{eq:means}. A numerical quadrature of \eqref{eq:fa} and \eqref{eq:fb} reproduces these values to forty digits.
+
+ \subsection{Intermediate values}\label{ssec:spot}
+ For a check by hand of the reduction \eqref{eq:reduce}, we record its two terms at two values of $\delta$. For the first-order tensor $a$ (with the constant axis replaced by $e_z$),
+ \begin{align*}
+  \delta=\tfrac\pi2:&\quad 4R_2(02,02)=\tfrac{68967}{102400},\quad \ell^T\mathsf M^{-1}\ell=\tfrac{16657}{102400},\quad V^{(2)}=\tfrac{5231}{10240},\\
+  \delta=\tfrac\pi3:&\quad 4R_2(02,02)=\tfrac{251551}{400000},\quad \ell^T\mathsf M^{-1}\ell=\tfrac{8967569}{53760000},\quad V^{(2)}=\tfrac{124204427}{268800000},
+ \end{align*}
+ and for $b'$,
+ \begin{align*}
+  \delta=\tfrac\pi2:&\quad 4R_2(02,02)=-\tfrac{95}{144},\quad \ell^T\mathsf M^{-1}\ell=\tfrac{9089}{9216},\quad V^{(2)}=-\tfrac{15169}{9216},\\
+  \delta=\tfrac\pi3:&\quad 4R_2(02,02)=\tfrac{1013}{1800},\quad \ell^T\mathsf M^{-1}\ell=\tfrac{90212069}{96768000},\quad V^{(2)}=-\tfrac{35753189}{96768000}.
+ \end{align*}
+ These agree with \eqref{eq:fa} and \eqref{eq:fb} at $\zeta=1$ and $\zeta=3/4$. In particular, $F_{bb}(1,\cdot)$ takes negative values, so the averaging of Section \ref{sec:quadratic} is necessary.
+
+ \section{The formalization}\label{app:formal}
+
+ \subsection{The formal statement}
+ The formal statement of Theorem \ref{thm:main} is the proposition \lean{Petersen.ProposedMainTheorem}; the following definitions are those of the module \texttt{Statement}, and they use only \texttt{mathlib}.
+ \begin{enumerate}[$(i)$]
+  \item $S^2$ is the unit sphere of the Euclidean space $\bb R^3$ with the smooth structure of \texttt{mathlib} (stereographic charts), and $M=S^2\times S^2$ carries the product structure, modeled on $\bb R^2\times\bb R^2$.
+  \item A metric on $M$ (respectively on $S^2$) is a $C^\infty$ Riemannian metric on the tangent bundle in the sense of \texttt{mathlib} (\texttt{ContMDiffRiemannianMetric}).
+  \item For $p\in M$ let $\psi_p$ be the inverse of the extended chart at $p$. The coordinate metric is $G_p(x)(X,Y)=g_{\psi_p(x)}(d\psi_p(x)X,d\psi_p(x)Y)$, and the curvature numerator $\kappa_g(p;X,Y)$, for $X,Y\in\bb R^4$, is the right-hand side of \eqref{eq:curvXY} for $G_p$ at the chart image of $p$ (\lean{Petersen.curvatureNumerator}, \lean{Petersen.coordinateCurvature}).
+  \item $g$ has positive sectional curvature if $\kappa_g(p;X,Y)>0$ for every $p$ and every linearly independent pair $X,Y$ (\lean{Petersen.PositiveSectionalCurvature}).
+  \item $\pr_1\co(M,g)\to(S^2,b)$ is a Riemannian submersion if for every $p$ the differential of $\pr_1$ is surjective and $g(X,Y)=b(d\pr_1X,d\pr_1Y)$ whenever $X,Y$ are $g$-orthogonal to its kernel (\lean{Petersen.ProjectionSubmersion}).
+  \item \lean{Petersen.ProposedMainTheorem} asserts the existence of metrics $g$ on $M$ and $b$ on $S^2$ satisfying $(iv)$ and $(v)$.
+ \end{enumerate}
+ The theorem \lean{Petersen.petersen_wilhelm} proves \lean{Petersen.ProposedMainTheorem}, and \lean{Petersen.petersen_wilhelm_dimension_counterexample} adds that the kernel of $d\pr_1$ and the tangent spaces of the base have dimension two.
+
+ \subsection{Checking the proof}
+ The files mentioned below are the ancillary files of this article; they are also in the directory \texttt{lean/} of the repository \url{https://github.com/leonardofcavenaghi/PW-conjecture} (tag \texttt{arxiv-v1}), whose \texttt{README} lists the software and hardware requirements and the expected outputs. The formalization consists of a modular development (the file \texttt{Petersen.lean} and the directory \texttt{Petersen/}, $369$ modules) and of a single-file edition, \texttt{PetersenWilhelmFinal.lean}, which imports only \texttt{mathlib}. Both use Lean \texttt{v4.30.0-rc2} and the \texttt{mathlib} revision pinned in \texttt{lake-manifest.json}; apart from the directory \texttt{Mathlib/Analysis/BoxIntegral}, which is not imported, and two files outside the library, this revision coincides with the upstream \texttt{mathlib} commit \texttt{09370b01}. The commands
+\begin{verbatim}
+lake build
+lake env lean -j 3 PetersenWilhelmFinal.lean
+\end{verbatim}
+ check the two editions; the second prints the axioms used by the main results, which are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The sources contain no \texttt{sorry}, no additional axioms, and no calls to the compiler or to native code in proofs.
+
+ \subsection{Correspondence}
+ The following list gives the formal declarations for the main geometric assertions and calculations; all of them are in the namespace \texttt{Petersen}, which we omit. Names of modules (files) of the development are written without a namespace.
+
+ {\small\raggedright
+ \begin{itemize}
+  \item Lemma \ref{lem:schur}: \lean{submersion_of_schur}, \lean{schur_of_submersion}.
+  \item Lemma \ref{lem:submersion}: \lean{Background.base_cometric}, \lean{Background.lift_isometry}, \lean{Background.horizontal_iff}, \lean{Background.woodbury}; the smooth metrics are in \texttt{SmoothBackground}.
+  \item Proposition \ref{prop:cheeger-curvature}: the identity \eqref{eq:background-curvature} is \lean{BackgroundTime.intrinsic_eq_ambient_time} together with the definition \lean{BackgroundTime.ambientNumerator} and \lean{BackgroundTime.axis_inverse}; the inequality and the characterization of the zeros are \lean{BackgroundTime.intrinsic_bracketEnergy}.
+  \item Corollary \ref{cor:zero}: \lean{Background.bracketEnergy_zero_iff_angular}, \lean{BackgroundTime.intrinsic_zero_iff_angular}.
+  \item Lemma \ref{lem:energy}: \lean{Background.LatitudeSlice.energy_formula}, \lean{Background.LatitudeSlice.energy_controls_normal}.
+  \item Proposition \ref{prop:hessian}: \lean{Background.LatitudeSlice.intrinsicTimeSlice_hessian_lower}, \lean{Background.LatitudeSlice.intrinsicTimeSlice_uniform}, \lean{Background.LatitudeSlice.timeSec_hessian_lower}.
+  \item Lemma \ref{lem:coverage} and the subsequent remark: \lean{Background.LatitudeSlice.flat_frame_representative_hemisphere}, \lean{Background.LatitudeSlice.intrinsic_nearby_slice}, \lean{CompactPlanes.small_slices_cover}, \lean{CompactPlanes.positive_margin}, \lean{CompactPlanes.positive_persists}.
+  \item Formulas \eqref{eq:h1}--\eqref{eq:h3}: \texttt{SchurTaylor}, \texttt{MetricTaylorCoefficient}.
+  \item Remark in Section \ref{ssec:prescribed}: \lean{Schur.upperBlock_lerp}, \lean{Schur.upperBlock_lerp_eq_iff}, \lean{Schur.upperBlock_lerp_common_lift}.
+  \item Lemma \ref{lem:linear}: \texttt{FirstVariation}, \lean{AngularVariation.vertical_entries}, \lean{AngularVariation.vertical_operator}, \lean{AngularVariation.relative_angle}.
+  \item Definition \ref{def:data}: \texttt{Perturbation}, \lean{Perturbation.base_lower}, \lean{Perturbation.first_horizontal}, \lean{Perturbation.third_horizontal}.
+  \item Proposition \ref{prop:family}: \lean{MetricFamily.smooth_deformation}.
+  \item Proposition \ref{prop:first}: \lean{MetricFamily.flat_numerator_first}, \lean{MetricFamily.flat_sectional_first}.
+  \item Proposition \ref{prop:moving-minimum}: \lean{CompactPlanes.moving_sectional_minimum}; independence of the derivatives $m^{(n)}$: \texttt{SectionalMinimumGerm}, \lean{CompactPlanes.flagJet_eq}.
+  \item Lemma \ref{lem:firstjet}: \lean{CompactPlanes.SectionalMinimum.first_zero}.
+  \item Theorem \ref{thm:criterion}: \lean{CompactPlanes.positive_of_sectional_jets_hemisphere}, \lean{CompactPlanes.flat_germs_of_slice_germs_hemisphere}, \lean{local_positive_of_reduced_jets}.
+  \item Corollary \ref{cor:sign}: \lean{CompactPlanes.positive_of_nonzero_cubic}.
+  \item Proposition \ref{prop:fixed-base}: \lean{MixedHalfTurn.tiltedQuadratic_actual}; \texttt{AngularLatitudeMinimum}, \texttt{SliceComparison}, \texttt{LocalTransverseJets}, \texttt{PhysicalPureCubic}.
+  \item Parity in Section \ref{sec:quadratic}: \texttt{Reflection}, \texttt{ReflectionTensors}, \texttt{PolarizedLinearMetric}, \texttt{DiagonalAxisEvenRestriction}.
+  \item Proposition \ref{prop:profiles}: \lean{DiagonalAxes.smooth_profiles_exist}; \texttt{DiagonalAxisRelative}, \texttt{DiagonalAxisPolarization}, \texttt{SmoothPhaseProfiles}.
+  \item Lemma \ref{lem:exact2}: \lean{Certificate.BackgroundJets.reducedA}, \lean{Certificate.BackgroundJets.reducedB}, \lean{Certificate.BackgroundJets.computed_means}, \lean{Coefficients.angularMean_faa}, \lean{Coefficients.angularMean_fbb}, \lean{Coefficients.meanAA_pos}, \lean{Coefficients.meanBB_pos}, \lean{Coefficients.faa_partial_fractions}, \lean{Coefficients.fbb_partial_fractions}.
+  \item Lemma \ref{lem:ab}: \texttt{Antipodal}, \texttt{AntipodalTensors}, \texttt{AntipodalMixedMean}.
+  \item The functions $f_{ij}$ of \eqref{eq:oneD}: \texttt{RelativeCorrection}, \texttt{RelativeExtension}.
+  \item Proposition \ref{prop:diagonal-law}: \lean{DiagonalAxes.section_five}, \texttt{SectionFiveMoving}.
+  \item Lemma \ref{lem:gauge}: \lean{GaugeComparison.reduced_quadratic}, \lean{GaugeComparison.reduced_rotation}, \lean{GaugeComparison.twoAxis_longitude}, \lean{GaugeComparison.fixed_second_coefficient}, \lean{GaugeComparison.affine_fixed_second}; \texttt{RotationPullback}, \texttt{RotationExpansion}, \texttt{RotationGauge}.
+  \item Proposition \ref{prop:cd}: \lean{MixedHalfTurn.pure_cd_north}, \lean{MixedHalfTurn.pure_cd_tilt_bound}, \lean{GaugeComparison.pureC_flat_stationary}, \lean{GaugeComparison.pureC_intrinsic_flat}, \lean{GaugeComparison.pureD_longitude_zero}, \lean{MixedHalfTurn.physicalCD_north}; \texttt{VerticalGaugeReduction}, \texttt{CDMixedRemainder}, \texttt{MixedSchurCD}, \texttt{CDTiltOmission}, \texttt{UniformTiltTaylor}.
+  \item Section \ref{ssec:mixed}, normal derivatives $\Pi_A,\Pi_B$: \lean{MixedHalfTurn.diagonal_north_zero}, \texttt{NorthQuadraticChannels}, \lean{MixedHalfTurn.physicalForcing}, \lean{MixedHalfTurn.forcing_transverse_zero}.
+  \item Lemma \ref{lem:halfturn}: \lean{MixedHalfTurn.forcing_mean_zero}; \texttt{MixedHalfTurn}, \texttt{MixedHalfTurnSchur}, \texttt{MixedNormalForcing}.
+  \item Lemma \ref{lem:fourier}: \lean{Fourier.frequency_lower}, \lean{Fourier.eigenvalue_estimate}, \lean{Fourier.existsUnique_fourier_solution}, \lean{TorusExtension.existsUnique_torus_solution}, \lean{MixedHalfTurn.forcing_correction}, \texttt{TorusFourier}, \lean{TorusExtension.extend_smooth}, \lean{TorusExtension.restrict_extend}, \lean{TorusExtension.normal_derivative_extend}.
+  \item Proposition \ref{prop:mixed}: \lean{MixedHalfTurn.physicalForcing_addMixed}, \lean{MixedHalfTurn.cancel_physical_forcings}, \lean{MixedHalfTurn.corrected_quadratic_contact}.
+  \item Proposition \ref{prop:coercive}: \lean{CompactPlanes.diagonal_north_coercive}, \lean{CompactPlanes.small_quadratic_coercivity}, \texttt{NorthernTiltBound}.
+  \item Homogeneity in Section \ref{sec:cubic}: \texttt{TorusCubicPolarization}.
+  \item Lemma \ref{lem:exact3}: \lean{HorizontalAxis.minimizing_torus_cubic_mean}, \lean{Certificate.BackgroundJets.reducedAxis_coefficients}, \lean{Coefficients.angularMean_quadratic_form}, \lean{CompactPlanes.pureMixedMean_one}, \lean{actual_pure_cubic_mean}.
+  \item Proposition \ref{prop:choice}: \lean{CompactPlanes.torus_cubic_parameter}, \lean{Fourier.parameter_near_one}.
+  \item Proposition \ref{prop:cubic-correction}: \lean{CompactPlanes.equatorial_cubic_is_mean}, \lean{MetricFamily.cubic_reduced_variation}, \lean{MetricFamily.cubic_quadratic_near}, \texttt{CubicEquatorEqualization}.
+  \item Theorem \ref{thm:main}: \lean{main_of_quadratic_bound_and_cubic_mean}, \lean{CompactPlanes.main_of_section_six_tilt_jets}, \lean{petersen_wilhelm}.
+  \item Appendix \ref{app:certificate}: \texttt{CertificateChart}, \texttt{CertificateRiemannSeries}, \texttt{CertificateMeans}, \texttt{CertificateCubic}.
+ \end{itemize}}
+
+ \bibliographystyle{plain}
+
+ \bibliography{PositiveCurvatureSubmersion}
+
+\end{document}

@@ -1,0 +1,11 @@
+name = "petersen"
+version = "0.1.0"
+defaultTargets = ["Petersen"]
+
+[[lean_lib]]
+name = "Petersen"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib-at-ICERM26"
+rev = "ac673c3cdbe5c93697300f7a8e0b81ce3e3aad73"
