@@ -6,7 +6,6 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Petersen–Wilhelm Counterexample</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="A smooth metric of positive sectional curvature on S2 x S2 for which the projection to the first factor is a Riemannian submersion. Interactive companion and audit guide for the paper and its Lean 4 formalization.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,7 +259,7 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
       <p class="label">Conjecture 1.1 (Petersen–Wilhelm)</p>
       <p>Let \(F\hookrightarrow (M,g)\xrightarrow{\ \pi\ }(B,\check g)\) be a Riemannian submersion with \(\dim F>0\) and \(\dim B>0\), where \(M\) is compact with positive sectional curvature. Then \(\dim F<\dim B\).</p>
     </div>
-    <p>In dimension four the conjecture asks for even less. For a compact, simply connected, positively curved \(M^4\) with connected fibers, Euler characteristics and the homotopy sequence force \(M\) to be an \(S^2\)-bundle over \(S^2\) with fiber \(S^2\). So a counterexample in dimension four must be \(S^2\times S^2\) or \(\mathbb CP^2\#\overline{\mathbb CP^2}\), submersing onto \(S^2\) with \(\dim F=\dim B=2\).</p>
+    <p>In dimension four the conjecture predicts that such submersions do not exist at all. For a compact, simply connected, positively curved \(M^4\) and connected fibers, Euler characteristics, the Gray–O'Neill formula and the homotopy sequence force \(\dim F=\dim B=2\) and make \(M\) an \(S^2\)-bundle over \(S^2\). So a simply connected counterexample with connected fibers must be \(S^2\times S^2\) or \(\mathbb CP^2\#\overline{\mathbb CP^2}\), submersing onto \(S^2\).</p>
     <p>Brendle and Hung recently constructed a metric of positive sectional curvature on \(S^2\times S^2\) by a third-order perturbation of a Cheeger metric. This paper follows their scheme, with one extra demand at every order: the first projection must remain a Riemannian submersion.</p>
   </section>
 
@@ -271,7 +270,7 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
     \[ g_t(X,Y)=\tfrac12\Big(\mathsf g(X,Y)-\big\langle\Theta_t^{-1}PX,PY\big\rangle\Big),\qquad PX=p_1\times X_1+p_2\times X_2, \]
     <p>with \(\Theta_t w=t^{-1}w+P(K_w)\). It has nonnegative curvature, and \(\operatorname{pr}_1\) is already a Riemannian submersion onto the round metric \(\frac{1}{2(1+t)}g_{S^2}\) (Lemma 2). Proposition 3.1 makes the curvature explicit, and Corollary 3.2 finds every plane of zero curvature: for a unit vector \(b\) orthogonal to \(p_1\) and \(p_2\),</p>
     \[ \sigma=\operatorname{span}\{(b\times p_1,0),\,(0,b\times p_2)\}. \]
-    <p>These are exactly the tangent planes of the flat, totally geodesic tori \(T_b=(S^2\cap b^\perp)^2\). On \(T_b\) the horizontal direction of \(\operatorname{pr}_1\) is \(H_b=2(1+t)\partial_{\phi_1}+2t\,\partial_{\phi_2}\). The figure moves a point of \(T_b\) along it.</p>
+    <p>These are exactly the tangent planes of the flat, totally geodesic tori \(T_b=(S^2\cap b^\perp)^2\). The horizontal vectors of \(\operatorname{pr}_1\) that are tangent to \(T_b\) are the multiples of \(H_b=2(1+t)\partial_{\phi_1}+2t\,\partial_{\phi_2}\). The figure moves a point of \(T_b\) along it.</p>
   </section>
 
   <figure class="fig wide" id="figA" aria-labelledby="figA-t">
@@ -293,13 +292,13 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
       <button type="button" class="small-btn" id="traceA">Trace 60 turns</button>
       <button type="button" class="small-btn" id="playA">Pause</button>
     </div>
-    <dl class="readout" aria-live="polite">
+    <dl class="readout">
       <div><dt>t</dt><dd id="rA-t">—</dd></div>
       <div><dt>slope t/(1+t)</dt><dd id="rA-a">—</dd></div>
       <div><dt>q = 1 + 2t</dt><dd id="rA-q">—</dd></div>
       <div><dt>δ = φ₂ − φ₁</dt><dd id="rA-d">—</dd></div>
     </dl>
-    <figcaption>Left: the two factors, blue for the first (the base) and orange for the second (the fiber). Each point \(p_i\) runs on the circle \(S^2\cap b^\perp\), and arrows show its velocity. Drag to rotate. Right: the torus \(T_b\) in angular coordinates. The dashed diagonal is \(p_1=p_2\) and the dotted lines are \(p_1=-p_2\). For \(t=1+\sqrt2/N\) the slope \(t/(1+t)\) is a quadratic irrational, so a horizontal curve never closes and fills the torus. With \(t=1\) it closes after two turns. This is the reason for the choice of \(t\) in Step 4.</figcaption>
+    <figcaption>Left: the two factors, blue for the first (the base) and orange for the second (the fiber). Each point \(p_i\) runs on the circle \(S^2\cap b^\perp\), and arrows show its velocity. Drag to rotate. Right: the torus \(T_b\) in angular coordinates. The dashed diagonal is \(p_1=p_2\) and the dotted lines are \(p_1=-p_2\). For \(t=1+\sqrt2/N\) the slope \(t/(1+t)\) is a quadratic irrational, so a horizontal curve never closes and is dense in the torus. Quadratic irrationals are moreover badly approximable by rationals, and this Diophantine property is what Step 4 uses. With \(t=1\) the slope is \(1/2\) and the curve closes after two turns of \(p_1\).</figcaption>
   </figure>
 
   <section class="col" aria-labelledby="s1b-h">
@@ -322,7 +321,7 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
       <button type="button" class="small-btn" data-delta="180">Antidiagonal, δ = 180°</button>
     </div>
     <p class="status" id="statusB" aria-live="polite">—</p>
-    <figcaption>The other two coordinates are set to 0, and darker means larger. The status line reports the largest value of \((l_r^2+u^2+v^2+w^2)/E_1\) over the pictured square, which Lemma 3 bounds by 12 at every \(\delta\). Hover over the map to read the values at a point.</figcaption>
+    <figcaption>The other two coordinates are set to 0, and a stronger colour means a larger value. The status line reports the largest value of \((l_r^2+u^2+v^2+w^2)/E_1\) over the pictured square, which Lemma 3 bounds by 12 at every \(\delta\). Hover over the map to read the values at a point.</figcaption>
     <div class="tip" id="tipB" hidden></div>
   </figure>
 
@@ -359,7 +358,7 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
       <div style="display:grid;gap:0.8rem">
         <p>The price is nonlinearity. The first Taylor coefficient obeys a linear constraint, but the second and third acquire quadratic and cubic terms:</p>
         \[ h_2=\check h_2+g_t(\Phi_1\cdot,\Phi_1\cdot),\qquad h_3=\check h_3+g_t(\Phi_2\cdot,\Phi_1\cdot)+g_t(\Phi_1\cdot,\Phi_2\cdot)-k_1(\Phi_1\cdot,\Phi_1\cdot) \]
-        <p>on horizontal vectors (formulas (13)–(14)). Even a convex sum of two submersion metrics with different horizontal distributions fails to be a submersion (Remark in Section 4.1).</p>
+        <p>on horizontal vectors (formulas (13)–(14)). A convex combination of two submersion metrics with the same fiber metric is a Riemannian submersion onto the convex combination of their base metrics only if they have the same horizontal distribution (Remark in Section 4.1).</p>
       </div>
     </div>
   </section>
@@ -367,7 +366,7 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
   <section class="col" aria-labelledby="s3-h">
     <p class="step">Step 3 of 5</p>
     <h2 id="s3-h">Read positivity off the variations of the minimum</h2>
-    <p>On each transverse slice the curvature of the deformed metric has a minimum \(m(s)\) depending smoothly on everything (Proposition 5.1). Its first derivative vanishes (Lemma 6). The positivity criterion (Theorem 5.2) asks that \(m^{(2)}\ge 0\), and that \(m^{(3)}>0\) wherever \(m^{(2)}=0\). Steps 4 and 5 arrange \(m^{(2)}\ge\frac\beta2\rho\), with \(\rho=b_x^2+b_y^2\) measuring the distance of the torus \(T_b\) from the equatorial torus \(\Sigma=T_{e_z}\), and a constant \(m^{(3)}=6q\mu\ne0\) on \(\Sigma\).</p>
+    <p>On each transverse slice the curvature of the deformed metric has a minimum \(m(s)\) depending smoothly on everything (Proposition 5.1). Its first derivative vanishes (Lemma 6). The positivity criterion (Theorem 5.2) asks that \(m^{(2)}\ge 0\), and that \(m^{(3)}>0\) wherever \(m^{(2)}=0\). Steps 4 and 5 arrange \(m^{(2)}\ge\frac\beta2\rho\), with \(\rho=b_x^2+b_y^2=1-b_z^2\), which vanishes exactly when \(T_b\) is the equatorial torus \(\Sigma=T_{e_z}\), and a constant \(m^{(3)}=6q\mu\ne0\) on \(\Sigma\), where \(q=1+2t\) and \(\mu\) is the torus mean of Step 5.</p>
   </section>
 
   <figure class="fig wide" id="figE" aria-labelledby="figE-t">
@@ -375,7 +374,7 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
     <div class="legend"><span><i class="key" style="background:var(--f1)"></i>on a torus with \(\rho>0\)</span><span><i class="key" style="background:var(--f2)"></i>on \(\Sigma\), where \(\rho=0\)</span></div>
     <div class="chart" id="chartE"></div>
     <div class="controls">
-      <label for="rhoE">Distance ρ from Σ <input type="range" id="rhoE" min="0" max="100" value="40"> <output id="rhoEOut">0.040</output></label>
+      <label for="rhoE">Tilt ρ of T<sub>b</sub> from Σ <input type="range" id="rhoE" min="0" max="100" value="40"> <output id="rhoEOut">0.040</output></label>
       <div class="seg" role="group" aria-label="Sign of the cubic coefficient">
         <button type="button" id="muPlus" aria-pressed="true">μ &gt; 0</button>
         <button type="button" id="muMinus" aria-pressed="false">μ &lt; 0</button>
@@ -389,14 +388,14 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
   <section class="col" aria-labelledby="s4-h">
     <p class="step">Step 4 of 5</p>
     <h2 id="s4-h">The second variation: averaging along the torus</h2>
-    <p>The first-order tensor \(k_1=Aa+Bb'+ch_c+dh_d\) carries four real parameters. For the parameters \(A\) and \(B\), the second variation at a flat plane of \(T_b\) is \(A^2b_x^2F_{aa}+B^2b_y^2F_{bb}+2ABb_xb_yF_{ab}\), with profiles depending only on the angle \(\delta=\phi_2-\phi_1\). At \(t=1\) they are explicit rational functions of \(\zeta=\sin^2\delta\) (Lemma 7). \(F_{bb}\) takes negative values, but both angular means are positive:</p>
+    <p>The first-order tensor \(k_1=Aa+Bb'+ch_c+dh_d\) carries four real parameters. For the parameters \(A\) and \(B\), the normalized second variation \(V^{(2)}=m^{(2)}/(2q)\) at a generic flat plane of \(T_b\) is \(A^2b_x^2F_{aa}+B^2b_y^2F_{bb}+2ABb_xb_yF_{ab}\), with profiles depending only on the angle \(\delta=\phi_2-\phi_1\). At \(t=1\) they are explicit rational functions of \(\zeta=\sin^2\delta\) (Lemma 7). \(F_{bb}\) takes negative values, but both angular means are positive:</p>
     \[ \overline F_{aa}(1)=\frac{10658\sqrt{15}-29183}{51200}\approx0.2362,\qquad \overline F_{bb}(1)=\frac{783752\sqrt{15}-3025967}{18432}\approx0.5149. \]
     <p>The second-order tensor contains correction functions \(f_{ij}(\delta)\) solving \(-\frac{1}{2q^2}f_{ij}''=\overline F_{ij}-F_{ij}\). They replace each profile by its mean, leaving \(V^{(2)}=A^2b_x^2\overline F_{aa}+B^2b_y^2\overline F_{bb}\ge0\) (Proposition 6.2).</p>
   </section>
 
   <figure class="fig wide" id="figC" aria-labelledby="figC-t">
     <div class="fig-title" id="figC-t">The angular profiles at \(t=1\), exact</div>
-    <div class="legend"><span><i class="key" style="background:var(--f1)"></i>\(F_{aa}(1,\delta)\)</span><span><i class="key" style="background:var(--f2)"></i>\(F_{bb}(1,\delta)\)</span><span><i class="key" style="background:var(--ink-3);height:1px"></i>angular means</span></div>
+    <div class="legend"><span><i class="key" style="background:var(--f1)"></i>\(F_{aa}(1,\delta)\)</span><span><i class="key" style="background:var(--f2)"></i>\(F_{bb}(1,\delta)\)</span><span>thin lines: angular means</span></div>
     <div class="chart" id="chartC"></div>
     <div class="controls">
       <button type="button" class="small-btn" id="correctC" aria-pressed="false">Add the corrections <i>f</i><sub>ij</sub></button>
@@ -408,27 +407,27 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
 
   <section class="col" aria-labelledby="s4b-h">
     <h3 id="s4b-h">Why \(t=1+\sqrt2/N\)</h3>
-    <p>The terms with \(c\) and \(d\) are made to vanish to first order along \(\Sigma\), partly by comparison with local rotations (Lemma 9). The remaining mixed terms are cancelled by solving \(\mathscr D\varphi=G\) on \(\Sigma\), where \(\mathscr D=-\frac{1}{8q^2}H_{e_z}^2\) differentiates only along the horizontal direction. This is a degenerate operator, unlike the Laplacian in Brendle–Hung, because a conformal change would break the submersion. On the Fourier mode \(e^{i(n_1\theta_1+n_2\theta_2)}\) it has eigenvalue</p>
+    <p>The terms with \(c\) and \(d\) are made to vanish to first order along \(\Sigma\), partly by comparison with local rotations (Lemma 9). The remaining mixed terms are cancelled by solving \(\mathscr D\varphi=G\) on \(\Sigma\), where \(\mathscr D=-\frac{1}{8q^2}H_{e_z}^2\) differentiates only along the horizontal direction. This is a degenerate operator, unlike the Laplacian in Brendle–Hung, because a conformal change by a function that is not constant along the fibers would break the submersion (Proposition 7.2). On the Fourier mode \(e^{i(n_1\theta_1+n_2\theta_2)}\) it has eigenvalue</p>
     \[ \lambda_n=\frac{\big((1+t)n_1+tn_2\big)^2}{2q^2}. \]
-    <p>For rational \(t\) some \(\lambda_n\) vanish, and the equation is not solvable for a general right-hand side. For \(t=1+\sqrt2/N\) the slope is a quadratic irrational, and (25) gives \(|(1+t)n_1+tn_2|\ge C_N/(1+|n_1|+|n_2|)\) with \(C_N=\frac{1+t}{2(2N^2-1)}\). Smooth data then has smooth solutions (Lemma 11).</p>
+    <p>For rational \(t\) some \(\lambda_n\) with \(n\ne0\) vanish (for instance \(n=(1,-2)\) at \(t=1\)), and the equation is not solvable for a general right-hand side. For \(t=1+\sqrt2/N\) the slope is a quadratic irrational, and (25) gives \(|(1+t)n_1+tn_2|\ge C_N/(1+|n_1|+|n_2|)\) with \(C_N=\frac{1+t}{2(2N^2-1)}\). Smooth zero-mean data then has a unique smooth zero-mean solution (Lemma 11).</p>
   </section>
 
   <figure class="fig wide" id="figD" aria-labelledby="figD-t">
     <div class="fig-title" id="figD-t">Small divisors on the frequency lattice</div>
-    <canvas id="lattice" aria-label="Integer lattice of Fourier frequencies; larger and darker dots have smaller eigenvalues; the line (1+t)n1 + t n2 = 0 is drawn."></canvas>
+    <canvas id="lattice" aria-label="Integer lattice of Fourier frequencies; larger, more strongly coloured dots have smaller eigenvalues; the line (1+t)n1 + t n2 = 0 is drawn."></canvas>
     <div class="controls">
       <label for="nD"><i>N</i> <input type="range" id="nD" min="1" max="60" value="10"> <output id="nDOut">10</output></label>
       <label for="ratD"><input type="checkbox" id="ratD"> Use <i>t</i> = 1</label>
     </div>
     <p class="status" id="statusD" aria-live="polite">—</p>
-    <figcaption>Each dot is a frequency \(n=(n_1,n_2)\) with \(|n_i|\le 8\). Larger, darker dots have smaller \(|(1+t)n_1+tn_2|\). The line is where this quantity vanishes. The status line searches every \(n\) with \(|n_i|\le300\) and compares the smallest normalized divisor with the guaranteed constant \(C_N\). Hover for \(\lambda_n\).</figcaption>
+    <figcaption>Each dot is a frequency \(n=(n_1,n_2)\) with \(|n_i|\le 8\). Larger, more strongly coloured dots have smaller \(|(1+t)n_1+tn_2|\). The line is where this quantity vanishes. The status line searches every \(n\) with \(|n_i|\le300\) and compares the smallest normalized divisor with the guaranteed constant \(C_N\). Hover for \(\lambda_n\).</figcaption>
     <div class="tip" id="tipD" hidden></div>
   </figure>
 
   <section class="col" aria-labelledby="s5-h">
     <p class="step">Step 5 of 5</p>
     <h2 id="s5-h">The third variation and the end of the proof</h2>
-    <p>On \(\Sigma\) the normalized cubic coefficient \(V^{(3)}=m^{(3)}/(6q)\) is a homogeneous cubic polynomial in \((A,B,c,d)\). The exact computation of Appendix A shows that the coefficient of \(cd^2\) in its torus mean is \(1/144\) at \(t=1\) (Lemma 12), so the mean \(\mu\) is nonzero for suitable small \(c,d\) (Proposition 7.1). A final tensor \(k_3=\chi\,(V_{e_z}^\flat)^2\), with \(\mathscr D\varphi=\mu-V^{(3)}|_\Sigma\), makes \(m^{(3)}\equiv 6q\mu\) on \(\Sigma\) (Proposition 7.2). With \(m^{(2)}\ge\frac\beta2\rho\) from Proposition 6.5, the criterion of Step 3 applies. For small \(s\) of the sign of \(\mu\), \(\widetilde g_s\) has positive sectional curvature and \(\operatorname{pr}_1\) is a Riemannian submersion onto \(\check g_s\).</p>
+    <p>On \(\Sigma\) the normalized cubic coefficient \(V^{(3)}=m^{(3)}/(6q)\) is a homogeneous cubic polynomial in \((A,B,c,d)\). The exact computation of Appendix A shows that the coefficient of \(cd^2\) in its torus mean is \(1/144\) at \(t=1\) (Lemma 12), so for \(t=t_N\) with \(N\) large the mean \(\mu\) is nonzero for suitable small \(c,d\) (Proposition 7.1). A final tensor \(k_3=\chi\,(V_{e_z}^\flat)^2\), with \(\chi=\mathscr E\varphi\) and \(\mathscr D\varphi=\mu-V^{(3)}|_\Sigma\), makes \(m^{(3)}\equiv 6q\mu\) on \(\Sigma\) (Proposition 7.2). With \(m^{(2)}\ge\frac\beta2\rho\) from Proposition 6.5, the criterion of Step 3 applies. For small \(s\) of the sign of \(\mu\), \(\widetilde g_s\) has positive sectional curvature and \(\operatorname{pr}_1\) is a Riemannian submersion onto \(\check g_s\).</p>
   </section>
 
   <section class="col" id="audit" aria-labelledby="audit-h">
@@ -441,12 +440,12 @@ footer { max-width: var(--wide); margin: 0 auto; width: 100%; border-top: 1px so
           <tr><td>Read the statement</td><td>The formal theorem says what Theorem 1.2 says</td><td>A browser</td><td>10 min</td></tr>
           <tr><td>Exact certificate</td><td>The rational-function identities of Appendix A</td><td>Python ≥ 3.12, SymPy 1.14, NumPy 2.5</td><td>~30 s</td></tr>
           <tr><td>Lean, modular build</td><td>The whole proof, in 369 modules</td><td>elan, git, network, ~10 GB disk; the authors used 30 GB RAM</td><td>~75 min on 14 cores</td></tr>
-          <tr><td>Lean, single file</td><td>A second, independent compilation importing only mathlib</td><td>32 GB RAM or more recommended (peak ~24 GB plus swap)</td><td>Longer</td></tr>
-          <tr><td>Kernel re-check</td><td>Every compiled declaration, re-verified by <code>leanchecker</code></td><td>Run in batches; one process for all modules needs &gt; 22 GB RAM</td><td>Optional</td></tr>
+          <tr><td>Lean, single file</td><td>A second compilation, separate from the modular build, importing only mathlib</td><td>32 GB RAM or more recommended (peak ~24 GB plus swap)</td><td>Longer</td></tr>
+          <tr><td>Kernel re-check</td><td>Every declaration of the 369 modules, replayed by Lean's kernel (<code>leanchecker</code>)</td><td>Run in batches; one process for all modules needs &gt; 22 GB RAM</td><td>Optional</td></tr>
         </tbody>
       </table>
     </div>
-    <p>You don't have to install anything to see the checks pass: they also run on GitHub's servers. Open the <a href="https://github.com/leonardofcavenaghi/PW-conjecture/actions">Actions tab</a> of the repository for the latest runs and their logs.</p>
+    <p>You don't have to install anything to see the checks pass: they also run on GitHub's servers. The exact certificate runs on every change to it; the modular Lean build (about an hour on a standard runner) is started by hand from <i>Actions → Lean proof → Run workflow</i>. Open the <a href="https://github.com/leonardofcavenaghi/PW-conjecture/actions">Actions tab</a> of the repository for the latest runs and their logs.</p>
 
     <div class="tiers">
       <article class="tier">
@@ -523,7 +522,7 @@ grep -rnE 'native_decide|implemented_by|@\[extern|ofReduceBool' Petersen Peterse
   <section class="wide" id="lean" aria-labelledby="lean-h" style="display:grid;gap:1.1rem">
     <div class="col" style="max-width:none">
       <h2 id="lean-h">Paper ↔ Lean</h2>
-      <p class="lede">Every statement of the paper with its formal counterpart, from Appendix B. Each link opens the declaration at its line, at the tag <code>arxiv-v1</code> that matches the arXiv version.</p>
+      <p class="lede">Each main statement of the paper with its formal counterpart, from Appendix B. Each link opens the declaration at its line, at the tag <code>arxiv-v1</code> that matches the arXiv version.</p>
     </div>
     <div class="search"><label for="q">Filter</label><input id="q" type="search" placeholder="Try “Lemma 7”, “Fourier” or “cubic”" autocomplete="off"><span id="qcount"></span></div>
     <div class="corr" id="corr"></div>
@@ -741,7 +740,7 @@ grep -rnE 'native_decide|implemented_by|@\[extern|ofReduceBool' Petersen Peterse
       const n = normal2(z); if (n > 1e-8 && e > 0) rmax = Math.max(rmax, n / e);
     }
     B.grid = { G, vals, emax, rmax };
-    $('#statusB').innerHTML = 'Largest value of (l<sub>r</sub>² + u² + v² + w²) / E₁ on this square: <strong>' + rmax.toFixed(2) + '</strong>, within the bound 12 of Lemma 3. <span class="pill ok">holds</span>';
+    $('#statusB').innerHTML = 'Largest value of (l<sub>r</sub>² + u² + v² + w²) / E₁ on this square: <strong>' + rmax.toFixed(2) + '</strong>' + (rmax <= 12 ? ', within the bound 12 of Lemma 3. <span class="pill ok">holds</span>' : ', above the bound 12 of Lemma 3. <span class="pill bad">exceeds 12</span>');
   }
   function drawB() {
     if (!B.grid) computeB();
@@ -839,12 +838,12 @@ grep -rnE 'native_decide|implemented_by|@\[extern|ofReduceBool' Petersen Peterse
   function statusD() {
     const t = tD(); let best = Infinity, arg = [0, 0];
     for (let n1 = -300; n1 <= 300; n1++) for (let n2 = -300; n2 <= 300; n2++) {
-      if (!n1 && !n2) continue; const v = Math.abs((1 + t) * n1 + t * n2) * (1 + Math.abs(n1) + Math.abs(n2)); if (v < best) { best = v; arg = [n1, n2]; } }
+      if (!n1 && !n2) continue; const v = Math.abs((1 + t) * n1 + t * n2) * (1 + Math.abs(n1) + Math.abs(n2)); const better = v < best - 1e-12 || (Math.abs(v - best) <= 1e-12 && Math.abs(n1) + Math.abs(n2) < Math.abs(arg[0]) + Math.abs(arg[1])); if (better) { best = v; arg = [n1, n2]; } }
     if (D.rational || best < 1e-9) {
       $('#statusD').innerHTML = '<span class="pill bad">resonance</span> At <i>t</i> = 1 the eigenvalue vanishes at <strong>n = (' + arg.join(', ') + ')</strong>. Then 𝒟φ = G has no solution unless G has no component on that mode.';
     } else {
       const CN = (1 + t) / (2 * (2 * D.N * D.N - 1));
-      $('#statusD').innerHTML = 'Smallest |(1+t)n₁ + tn₂|·(1 + |n₁| + |n₂|) for |nᵢ| ≤ 300: <strong>' + best.toPrecision(4) + '</strong> at n = (' + arg.join(', ') + '). Guaranteed lower bound C<sub>N</sub> = <strong>' + CN.toPrecision(4) + '</strong>. <span class="pill ok">' + (best >= CN ? 'bound holds' : 'check') + '</span>';
+      $('#statusD').innerHTML = 'Smallest |(1+t)n₁ + tn₂|·(1 + |n₁| + |n₂|) for |nᵢ| ≤ 300: <strong>' + best.toPrecision(4) + '</strong> at n = (' + arg.join(', ') + '). Guaranteed lower bound C<sub>N</sub> = <strong>' + CN.toPrecision(4) + '</strong>. ' + (best >= CN ? '<span class="pill ok">bound holds</span>' : '<span class="pill bad">below the bound</span>');
     }
   }
   function drawD() {

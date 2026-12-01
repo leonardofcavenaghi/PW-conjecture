@@ -7,17 +7,17 @@
 ![Lean v4.30.0-rc2](https://img.shields.io/badge/Lean-v4.30.0--rc2-1b5fb4)
 ![369 modules, no sorry](https://img.shields.io/badge/369_modules-no_sorry-1d7a3a)
 
-This repository accompanies the paper *Positively curved submersion metrics on $S^2\times S^2$ through Cheeger deformations* (arXiv link to be added). It contains the complete Lean 4 formalization of the main theorem, the exact computer-algebra certificate of Appendix A, the outputs of both checks, the LaTeX source, and an **[interactive companion](https://leonardofcavenaghi.github.io/PW-conjecture/)** that illustrates the construction.
+This repository accompanies the paper *Positively curved submersion metrics on $S^2\times S^2$ through Cheeger deformations* (arXiv link to be added). It contains the complete Lean 4 formalization of the main theorem, the exact computer-algebra certificate of Appendix A, the outputs of both checks, the LaTeX source with a [compiled PDF](paper/main.pdf), and an **[interactive companion](https://leonardofcavenaghi.github.io/PW-conjecture/)** that illustrates the construction.
 
 <p align="center">
-  <img src="docs/assets/flat-torus.svg" width="880" alt="Two spheres, the factors of S2 x S2. A point of a flat torus moves on each along a great circle orthogonal to an axis b, at speeds in the ratio (1+t) to t; on the right, its trajectory winds densely around the torus.">
+  <img src="docs/assets/flat-torus.svg" width="880" alt="Two spheres, the factors of S2 x S2. A point of a flat torus moves on each along a great circle orthogonal to an axis b, at speeds in the ratio (1+t) to t; on the right, the torus as a square in angular coordinates, where the trajectory is a line of irrational slope t/(1+t).">
 </p>
 
 > **Theorem 1.2.** There exist a smooth Riemannian metric $\widetilde g$ on $S^2\times S^2$ with positive sectional curvature and a smooth Riemannian metric $\check g$ on $S^2$ such that
 > $\mathrm{pr}_1\colon (S^2\times S^2,\widetilde g)\to(S^2,\check g)$, $(p_1,p_2)\mapsto p_1$, is a Riemannian submersion.
-> In particular, the Petersen–Wilhelm conjecture ( $\dim F<\dim B$ for Riemannian submersions from compact positively curved manifolds) is false.
+> In particular, the Petersen–Wilhelm conjecture ($\dim F<\dim B$ for Riemannian submersions with fibers and base of positive dimension from compact positively curved manifolds) is false.
 
-The metric is a small perturbation, to third order, of a Cheeger deformation of the round product metric along the diagonal $SO(3)$-action, in the spirit of Brendle and Hung. Every perturbation keeps $\mathrm{pr}_1$ a Riemannian submersion.
+The metric is a small perturbation, to third order, of a Cheeger deformation of the round product metric with respect to the diagonal $SO(3)$-action, with Cheeger parameter $t=1+\sqrt2/N$ for a suitable large integer $N$, in the spirit of Brendle and Hung. Every perturbation keeps $\mathrm{pr}_1$ a Riemannian submersion.
 
 ## Contents
 
@@ -27,7 +27,7 @@ The metric is a small perturbation, to third order, of a Cheeger deformation of 
 | [`lean/Petersen/Statement.lean`](lean/Petersen/Statement.lean) | **The formal statement** and every definition it uses (about 120 lines, mathlib only) |
 | [`pw_exact_certificate.py`](pw_exact_certificate.py) | Exact rational-function computations of Appendix A (SymPy) |
 | [`verification/`](verification) | Outputs of both checks, as obtained by the authors |
-| [`paper/`](paper) | LaTeX source, bibliography and `main.bbl` |
+| [`paper/`](paper) | LaTeX source, bibliography, `main.bbl`, and the compiled paper [`main.pdf`](paper/main.pdf) |
 | [`LICENSE`](LICENSE) | Apache License 2.0 |
 | [`docs/`](docs) | The [interactive companion](https://leonardofcavenaghi.github.io/PW-conjecture/) |
 
@@ -43,7 +43,7 @@ The files `pw_exact_certificate.py`, `lean/` and `verification/` at the tag [`ar
 | [Lean, single file](#4-optional-single-file-edition-and-kernel-re-check) | A second compilation that imports only mathlib | ≥ 32 GB RAM recommended | longer |
 | [Kernel re-check](#4-optional-single-file-edition-and-kernel-re-check) | `leanchecker` re-verifies every compiled declaration | batches; one process needs > 22 GB RAM | optional |
 
-**Nothing to install:** both checks also run on GitHub's servers. Open the [Actions tab](https://github.com/leonardofcavenaghi/PW-conjecture/actions) to see the latest runs and their full logs. The certificate runs on every change to it. The Lean build can be started by anyone with write access from *Actions → Lean proof → Run workflow*.
+**Nothing to install:** both checks also run on GitHub's servers. Open the [Actions tab](https://github.com/leonardofcavenaghi/PW-conjecture/actions) to see the latest runs and their full logs. The certificate runs on every change to it. The modular Lean build (about an hour on a standard runner, including the hygiene greps and the axiom check below) can be started by anyone with write access from *Actions → Lean proof → Run workflow*.
 
 ### 1. Read the formal statement
 
@@ -77,7 +77,7 @@ venv/bin/pip install -r requirements.txt    # sympy==1.14.0, numpy==2.5.5 (Pytho
 venv/bin/python pw_exact_certificate.py
 ```
 
-The script works in $\mathbb Q(\tau)$, $\tau=\tan(\delta/2)$, with exact arithmetic. It verifies the profiles $F_{aa}, F_{bb}$ of Lemma 7, their positive angular means, and the cubic coefficient $1/144$ of Lemma 12. The last line must be
+The script works in $\mathbb Q(\tau)$, $\tau=\tan(\delta/2)$, with exact arithmetic. It recomputes the profiles $F_{aa}, F_{bb}$ of Lemma 7 from the metric and checks that they equal formulas (18)–(19), checks the cubic coefficient $1/144$ of Lemma 12 for both axes $w=e_x,e_y$, and evaluates the angular means (20) from the partial-fraction expansions of Appendix A.3 together with their positivity. The last line must be
 
 ```
 All exact algebraic checks passed.
@@ -151,10 +151,10 @@ The [interactive companion](https://leonardofcavenaghi.github.io/PW-conjecture/)
 
 ## Paper ↔ Lean
 
-Each statement of the paper and its formal counterpart, from Appendix B. Links point to the tag `arxiv-v1`.
+Each main statement of the paper and its formal counterpart, from Appendix B. Links point to the tag `arxiv-v1`. Two entries formalize statements that the main theorem does not depend on: the module `ConvexSum` (Remark in Section 4.1) and the module `ConvexComparison` (the declarations `GaugeComparison.fixed_second_coefficient` and `GaugeComparison.affine_fixed_second` listed under Lemma 9) are outside the import closure of `MainTheorem.lean`; they are built and checked with the rest.
 
 <details>
-<summary><b>Show the correspondence table</b> (37 statements, 101 declarations)</summary>
+<summary><b>Show the correspondence table</b> (37 statements, 94 declarations and 43 modules)</summary>
 
 | Paper | Lean declarations and modules |
 |---|---|

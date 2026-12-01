@@ -1,7 +1,7 @@
 name: Lean proof
 
 # Builds the full Lean development on GitHub's servers and prints the axioms of the main theorem.
-# Started by hand (Actions > Lean proof > Run workflow): the build takes several hours on a standard runner.
+# Started by hand (Actions > Lean proof > Run workflow): the build takes about an hour on a standard runner.
 on:
   workflow_dispatch:
 
@@ -26,9 +26,10 @@ jobs:
       - name: Source hygiene (no sorry, no axioms, no native code)
         working-directory: lean
         run: |
-          ! grep -rnw sorry Petersen PetersenWilhelmFinal.lean
-          ! grep -rnE '^\s*axiom\s' Petersen PetersenWilhelmFinal.lean
-          ! grep -rnE 'native_decide|implemented_by|@\[extern|ofReduceBool' Petersen PetersenWilhelmFinal.lean
+          # Each check fails the step if grep finds a match (a bare `! grep` would not, under bash -e).
+          if grep -rnw sorry Petersen PetersenWilhelmFinal.lean; then exit 1; fi
+          if grep -rnE '^\s*axiom\s' Petersen PetersenWilhelmFinal.lean; then exit 1; fi
+          if grep -rnE 'native_decide|implemented_by|@\[extern|ofReduceBool' Petersen PetersenWilhelmFinal.lean; then exit 1; fi
       - name: Fetch mathlib
         working-directory: lean
         run: lake exe cache get
